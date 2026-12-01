@@ -423,11 +423,12 @@ function bind(ed) {
   app.querySelectorAll('[data-bhg]').forEach(b => b.onclick = () => { ST.bhg[b.dataset.bhg] = !ST.bhg[b.dataset.bhg]; render(true); });
   app.querySelectorAll('[data-aras]').forEach(b => b.onclick = () => { ST.aras[b.dataset.aras] = !ST.aras[b.dataset.aras]; render(true); });
   app.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => { const id = b.dataset.ans; ST.open[id] = !ST.open[id]; b.closest('.q').querySelector('.an').classList.toggle('on', ST.open[id]); });
+  const ks = app.querySelector('.kp .ks'); if (ks) { ks.scrollTop = ST.ksTop || 0; ST.ksTop = ks.scrollTop; ks.onscroll = () => { ST.ksTop = ks.scrollTop; }; }
   app.querySelectorAll('[data-lapor]').forEach(b => b.onclick = () => lapor(b.dataset.lapor));
   app.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
     const id = b.dataset.add, p = P(), i = p.items.findIndex(e => e.ref === id);
     if (i >= 0) p.items.splice(i, 1);
-    else { p.items.push({ ref: id }); if (stOf(p) === 'A' && BYID[id].bhg !== 'A') toast('Ditambah, tetapi kertas ini Bahagian A sahaja: soalan ini tidak dicetak'); }
+    else { p.items.push({ ref: id }); ST.ksTop = 1e9; if (stOf(p) === 'A' && BYID[id].bhg !== 'A') toast('Ditambah, tetapi kertas ini Bahagian A sahaja: soalan ini tidak dicetak'); }
     save(); render(true);
   });
   document.getElementById('kAm').onclick = e => { e.preventDefault(); amaran(true); };

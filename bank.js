@@ -68,7 +68,7 @@ function load() {
 }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { toast('Storan penuh'); } };
 const P = () => D.papers.find(p => p.id === D.cur);
-const ST = { t: 2, bab: [], dw: false, bhg: {}, aras: {}, kbat: false, cari: '', open: {} };
+const ST = { t: 2, bab: [], dw: false, bhg: {}, aras: {}, open: {} };
 const stOf = p => STR[p.st] ? p.st : 'ABC';
 const tingOf = p => { const r = p.items.find(e => e.ref && BYID[e.ref]); return r ? BYID[r.ref].t : ST.t; };
 const onOf = (p, k) => { const o = (p.kepala || {}).on || {}; return k in o ? !!o[k] : !!DEFON[stOf(p)][k]; };
@@ -171,11 +171,10 @@ function why(q) {
 /* ---------- halaman utama bank ---------- */
 const inPaper = id => P().items.some(e => e.ref === id);
 const pilih = o => Object.keys(o).filter(k => o[k]);
-const teksCari = q => [q.q, q.qe, ...(q.pil || []), ...(q.parts || []).map(p => p.q)].map(x => String(x || '')).join(' ').toLowerCase();
 function filtered() {
-  const b = pilih(ST.bhg), a = pilih(ST.aras), c = ST.cari.trim().toLowerCase();
+  const b = pilih(ST.bhg), a = pilih(ST.aras);
   return DATA[ST.t].filter(q => (!b.length || b.includes(q.bhg)) && (!ST.bab.length || babsOf(q).some(x => ST.bab.includes(x)))
-    && (!a.length || arasSet(q).some(x => a.includes(x))) && (!ST.kbat || q.kbat) && (!c || teksCari(q).includes(c)));
+    && (!a.length || arasSet(q).some(x => a.includes(x))));
 }
 function paperStats(p) {
   const s = { A: 0, B: 0, C: 0, m: 0, R: 0, S: 0, T: 0 };
@@ -203,15 +202,13 @@ function viewBank() {
   const list = filtered(), babs = BAB[ST.t];
   const cp = (k, v, l) => `<button class="fx" data-rm="${k}:${v}" aria-label="Buang penapis ${esc(l)}">${esc(l)} ✕</button>`;
   const chips = pilih(ST.bhg).map(k => cp('bhg', k, 'Bahagian ' + k)).concat(pilih(ST.aras).map(k => cp('aras', k, ARAS[k][0])),
-    ST.bab.map(n => cp('bab', n, 'Bab ' + n)), ST.kbat ? [cp('kbat', 1, 'KBAT')] : [], ST.cari.trim() ? [cp('cari', 1, '“' + ST.cari.trim() + '”')] : []).join('');
+    ST.bab.map(n => cp('bab', n, 'Bab ' + n))).join('');
   const cards = list.map(q => `<article class="q${inPaper(q.id) ? ' on' : ''}" data-id="${q.id}">${tags(q)}${body(q, { dw: ST.dw })}
       <div class="an${ST.open[q.id] ? ' on' : ''}">${skema(q)}${why(q) ? `<span class="why">Aras: ${esc(why(q))}</span>` : ''}</div>
       <div class="rw"><button class="ck sm" data-ans="${q.id}">Jawapan</button><button class="ck sm${inPaper(q.id) ? ' in' : ''}" data-add="${q.id}">${inPaper(q.id) ? '✓ Dalam kertas' : '+ Tambah'}</button></div></article>`).join('');
   return `<div class="tabs" role="tablist">${[1, 2, 3].map(t => `<button role="tab" data-t="${t}" aria-selected="${ST.t === t}"><b>${t}</b><small>TINGKATAN</small></button>`).join('')}<a class="ck pri tsc" href="#/kertas">Susun, edit &amp; cetak (${P().items.length})</a></div>
     <div class="g3"><aside class="fp" aria-label="Penapis">
       <div class="fh"><h2>Penapis</h2><button id="fClr">Kosongkan semua</button></div>
-      <label class="fk" for="fCari">CARI KATA KUNCI</label>
-      <input id="fCari" type="search" value="${esc(ST.cari)}" placeholder="cth. nisbah, purata" autocomplete="off">
       <div class="fk">BAHAGIAN</div>
       <div class="fb">${['A', 'B', 'C'].map(k => `<button class="chip" data-bhg="${k}" aria-pressed="${!!ST.bhg[k]}" style="--c:${BHG[k][2]}" title="${BHG[k][1]}">${k}</button>`).join('')}</div>
       <div class="fk">ARAS</div>
@@ -219,7 +216,6 @@ function viewBank() {
       <div class="fk">BAB</div>
       <div class="fbab">${babs.map((b, i) => { const n = i + 1, c = DATA[ST.t].filter(q => babsOf(q).includes(n)).length;
         return `<label class="${ST.bab.includes(n) ? 'on' : ''}"><input type="checkbox" data-bab="${n}"${ST.bab.includes(n) ? ' checked' : ''}><span>${n}. ${esc(b)}</span><small>${c}</small></label>`; }).join('')}</div>
-      <label class="fc"><input type="checkbox" id="fKbat"${ST.kbat ? ' checked' : ''}> KBAT sahaja</label>
       <label class="fc"><input type="checkbox" id="fDw"${ST.dw ? ' checked' : ''}> Papar Bahasa Inggeris</label>
     </aside>
     <section aria-label="Senarai soalan"><div class="fa"><b>${list.length} soalan</b>${chips}</div>${cards || `<div class="empty">${DATA[ST.t].length ? 'Tiada soalan bagi tapisan ini.' : `Belum ada soalan untuk Tingkatan ${ST.t}.<br>Akan ditambah tidak lama lagi.`}</div>`}</section>${viewKP()}</div>`;
@@ -408,7 +404,7 @@ function viewUtama() {
       <p class="lps1">SMK RANTAU PANJANG</p><h1>BANK SOALAN MATEMATIK</h1></section>
     <section class="lpk lpcg" aria-label="Cara guna"><h2>CARA GUNA</h2>
       <ol class="lps"><li><b>1</b><span>Tekan <i>Masuk</i>, kemudian pilih Tingkatan 1, 2 atau 3.</span></li>
-        <li><b>2</b><span>Tapis soalan ikut bab, bahagian, aras atau kata kunci.</span></li>
+        <li><b>2</b><span>Tapis soalan ikut bab, bahagian atau aras.</span></li>
         <li><b>3</b><span>Tekan <i>+ Tambah</i> pada soalan yang dikehendaki. Semak nisbah aras 5 : 3 : 2 dalam panel Kertas saya.</span></li>
         <li><b>4</b><span>Tekan <i>Susun, edit &amp; cetak</i>. Cetak kertas, dan muat turun Word sebagai simpanan.</span></li></ol></section>
     <a class="ck pri lpm" href="#/t/1">Masuk</a>
@@ -421,11 +417,9 @@ function bind(ed) {
   app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { if (ST.t !== +b.dataset.t) ST.bab = []; location.hash = '#/t/' + b.dataset.t; });
   app.querySelectorAll('[data-bab]').forEach(c => c.onchange = () => { const n = +c.dataset.bab; ST.bab = c.checked ? ST.bab.concat(n) : ST.bab.filter(x => x !== n); render(true); });
   document.getElementById('fDw').onchange = e => { ST.dw = e.target.checked; render(true); };
-  document.getElementById('fKbat').onchange = e => { ST.kbat = e.target.checked; render(true); };
-  document.getElementById('fClr').onclick = () => { Object.assign(ST, { bab: [], bhg: {}, aras: {}, kbat: false, cari: '' }); render(true); };
-  document.getElementById('fCari').oninput = e => { ST.cari = e.target.value; const pos = e.target.selectionStart; render(true); const n = document.getElementById('fCari'); n.focus(); n.setSelectionRange(pos, pos); };
+  document.getElementById('fClr').onclick = () => { Object.assign(ST, { bab: [], bhg: {}, aras: {} }); render(true); };
   app.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const [k, v] = b.dataset.rm.split(':');
-    if (k === 'bab') ST.bab = ST.bab.filter(x => x !== +v); else if (k === 'kbat') ST.kbat = false; else if (k === 'cari') ST.cari = ''; else ST[k][v] = false; render(true); });
+    if (k === 'bab') ST.bab = ST.bab.filter(x => x !== +v); else ST[k][v] = false; render(true); });
   app.querySelectorAll('[data-rmi]').forEach(b => b.onclick = () => { P().items.splice(+b.dataset.rmi, 1); save(); render(true); });
   app.querySelectorAll('[data-bhg]').forEach(b => b.onclick = () => { ST.bhg[b.dataset.bhg] = !ST.bhg[b.dataset.bhg]; render(true); });
   app.querySelectorAll('[data-aras]').forEach(b => b.onclick = () => { ST.aras[b.dataset.aras] = !ST.aras[b.dataset.aras]; render(true); });

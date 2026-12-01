@@ -137,12 +137,18 @@
     const it = pt.items || [], j = pt.jenis, B = [], L = IND[lvl], W2 = CW - L;
     const tc = x => [Pg(runsOf(x.t), { spacing: { after: 0 } }), ...(dw && x.te ? [Pg(runsOf(x.te, EN), { spacing: { after: 0 } })] : [])];
     if (j === 'pad') {
-      const ws = [Math.round(W2 * .45), 1100, W2 - Math.round(W2 * .45) - 1100];
-      B.push(new D.Table({ indent: { size: L, type: D.WidthType.DXA }, borders: NB, columnWidths: ws, rows: it.map((x, i) => new D.TableRow({ height: { value: 560, rule: D.HeightRule.ATLEAST }, children: [
-        cell(tc(x), { width: { size: ws[0], type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER }),
-        cell([ctr([R('•          •')])], { width: { size: ws[1], type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER }),
-        cell([ctr(runsOf((pt.kanan || [])[i] || '')), ...(dw && pt.kanane && pt.kanane[i] ? [ctr(runsOf(pt.kanane[i], EN))] : [])],
-          { width: { size: ws[2], type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER, borders: { top: LINE, bottom: LINE, left: LINE, right: LINE } })] })) }), Pg([]));
+      const kotak = Math.round(W2 * .34), dot = 420, ws = [kotak, dot, W2 - 2 * kotak - 2 * dot, dot, kotak];
+      const BOX = { top: LINE, bottom: LINE, left: LINE, right: LINE };
+      const dotP = al => [Pg([R('●', { size: 18 })], { alignment: al, spacing: { after: 0 } })];
+      B.push(new D.Table({ indent: { size: L, type: D.WidthType.DXA }, borders: NB, columnWidths: ws, rows: it.flatMap((x, i) => [
+        ...(i ? [new D.TableRow({ height: { value: 200, rule: D.HeightRule.EXACT }, children: ws.map(w => cell([Pg([], { spacing: { after: 0 } })], { width: { size: w, type: D.WidthType.DXA } })) })] : []),
+        new D.TableRow({ height: { value: 560, rule: D.HeightRule.ATLEAST }, children: [
+          cell([ctr(runsOf(x.t)), ...(dw && x.te ? [ctr(runsOf(x.te, EN))] : [])], { width: { size: ws[0], type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER, borders: BOX }),
+          cell(dotP(D.AlignmentType.RIGHT), { width: { size: ws[1], type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER }),
+          cell([Pg([], { spacing: { after: 0 } })], { width: { size: ws[2], type: D.WidthType.DXA } }),
+          cell(dotP(D.AlignmentType.LEFT), { width: { size: ws[3], type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER }),
+          cell([ctr(runsOf((pt.kanan || [])[i] || '')), ...(dw && pt.kanane && pt.kanane[i] ? [ctr(runsOf(pt.kanane[i], EN))] : [])],
+            { width: { size: ws[4], type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER, borders: BOX })] })]) }), Pg([]));
     } else if (j === 'jadual') B.push(...jadual(pt.jadual, dw, lvl));
     else if (j === 'bp' || j === 'tanda' || j === 'label') {
       const ws = [W2 - 1700, 1700];

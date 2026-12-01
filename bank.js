@@ -197,7 +197,6 @@ function viewKP() {
       return `<div class="ar"><i style="background:${ARAS[k][1]}"></i><span>${ARAS[k][0]} (${SAS[k]}%)</span><b>${pc(k)}%</b><em class="${ok ? 'ok' : 'no'}">${!s.m ? '' : ok ? '✓ OK' : d > 0 ? 'lebih' : 'kurang'}</em></div>`; }).join('')}
     <div class="ks"><b>Soalan dalam kertas</b>${p.items.length ? p.items.map((e, i) => { const q = resolve(e); if (!q) return '';
       const bs = babsOf(q); return `<div class="ki"><span class="b">${q.bhg}</span><span class="t">${bs.length ? 'Bab ' + bs.join(', ') + (bs.length === 1 ? ' · ' + esc(BAB[q.t || ST.t][bs[0] - 1] || '') : '') : 'Soalan sendiri'}</span><span class="m">${marksOf(q)}m</span><button data-rmi="${i}" aria-label="Buang soalan dari kertas">✕</button></div>`; }).join('') : '<p class="hint">Belum ada soalan. Tekan “+ Tambah” pada soalan.</p>'}</div>
-    <a class="ck pri btn" href="#/kertas">Susun, edit &amp; cetak</a>
     <p class="hint awk">⚠ Disimpan dalam pelayar komputer ini sahaja. Muat turun Word sebagai simpanan. <a href="#" id="kAm">Amaran &amp; simpanan</a></p></aside>`;
 }
 function viewBank() {
@@ -208,7 +207,7 @@ function viewBank() {
   const cards = list.map(q => `<article class="q${inPaper(q.id) ? ' on' : ''}" data-id="${q.id}">${tags(q)}${body(q, { dw: ST.dw })}
       <div class="an${ST.open[q.id] ? ' on' : ''}">${skema(q)}${why(q) ? `<span class="why">Aras: ${esc(why(q))}</span>` : ''}</div>
       <div class="rw"><button class="ck sm" data-ans="${q.id}">Jawapan</button><button class="ck sm${inPaper(q.id) ? ' in' : ''}" data-add="${q.id}">${inPaper(q.id) ? '✓ Dalam kertas' : '+ Tambah'}</button></div></article>`).join('');
-  return `<div class="tabs" role="tablist">${[1, 2, 3].map(t => `<button role="tab" data-t="${t}" aria-selected="${ST.t === t}"><b>${t}</b><small>TINGKATAN</small></button>`).join('')}</div>
+  return `<div class="tabs" role="tablist">${[1, 2, 3].map(t => `<button role="tab" data-t="${t}" aria-selected="${ST.t === t}"><b>${t}</b><small>TINGKATAN</small></button>`).join('')}<a class="ck pri tsc" href="#/kertas">Susun, edit &amp; cetak (${P().items.length})</a></div>
     <div class="g3"><aside class="fp" aria-label="Penapis">
       <div class="fh"><h2>Penapis</h2><button id="fClr">Kosongkan semua</button></div>
       <label class="fk" for="fCari">CARI KATA KUNCI</label>

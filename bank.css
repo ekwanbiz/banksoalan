@@ -288,3 +288,5 @@ a{color:var(--brandM)}
 @media print{.awas{display:none}}
 .lpcg{max-width:620px;margin:6px auto 0;width:100%;box-sizing:border-box}
 .lpm{display:flex;width:100%;max-width:620px;height:56px;margin:16px auto 0;font-size:18px;text-decoration:none;box-sizing:border-box}
+.tabs{align-items:center}.tabs .tsc{margin-left:auto;height:50px;padding:0 20px;font-size:15px;text-decoration:none}
+@media(max-width:600px){.tabs{flex-wrap:wrap}.tabs .tsc{margin-left:0;width:100%}}

@@ -289,3 +289,12 @@ a{color:var(--brandM)}
 .lpm{display:flex;width:100%;max-width:620px;height:56px;margin:16px auto 0;font-size:18px;text-decoration:none;box-sizing:border-box}
 .tabs{align-items:center}.tabs .tsc{margin-left:auto;height:50px;padding:0 20px;font-size:15px;text-decoration:none}
 @media(max-width:600px){.tabs{flex-wrap:wrap}.tabs .tsc{margin-left:0;width:100%}}
+.rw .lpr{color:var(--p);font-weight:800}
+.lpb fieldset{border:0;margin:12px 0 4px;padding:0;display:flex;flex-direction:column;gap:6px}
+.lpb legend{font-weight:800;margin-bottom:6px;color:var(--h)}
+.lpb fieldset label{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}
+.lpb fieldset input{width:18px;height:18px;margin:0;accent-color:var(--blue)}
+.lpb>label{display:block;font-weight:800;margin:12px 0 4px;color:var(--h)}
+.lpb textarea,.lpb input#lpN{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:10px;background:var(--card2);color:var(--h);padding:8px 10px;font:inherit}
+.lpb input#lpN{height:40px}
+.lpb .mft{gap:8px;flex-wrap:wrap}

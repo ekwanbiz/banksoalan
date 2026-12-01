@@ -205,7 +205,7 @@ function viewBank() {
     ST.bab.map(n => cp('bab', n, 'Bab ' + n))).join('');
   const cards = list.map(q => `<article class="q${inPaper(q.id) ? ' on' : ''}" data-id="${q.id}">${tags(q)}${body(q, { dw: ST.dw })}
       <div class="an${ST.open[q.id] ? ' on' : ''}">${skema(q)}${why(q) ? `<span class="why">Aras: ${esc(why(q))}</span>` : ''}</div>
-      <div class="rw"><button class="ck sm" data-ans="${q.id}">Jawapan</button><button class="ck sm${inPaper(q.id) ? ' in' : ''}" data-add="${q.id}">${inPaper(q.id) ? '✓ Dalam kertas' : '+ Tambah'}</button></div></article>`).join('');
+      <div class="rw"><button class="ck sm" data-ans="${q.id}">Jawapan</button><button class="ck sm lpr" data-lapor="${q.id}" title="Lapor masalah pada soalan ini">⚑ Lapor</button><button class="ck sm${inPaper(q.id) ? ' in' : ''}" data-add="${q.id}">${inPaper(q.id) ? '✓ Dalam kertas' : '+ Tambah'}</button></div></article>`).join('');
   return `<div class="tabs" role="tablist">${[1, 2, 3].map(t => `<button role="tab" data-t="${t}" aria-selected="${ST.t === t}"><b>${t}</b><small>TINGKATAN</small></button>`).join('')}<a class="ck pri tsc" href="#/kertas">Susun, edit &amp; cetak (${P().items.length})</a></div>
     <div class="g3"><aside class="fp" aria-label="Penapis">
       <div class="fh"><h2>Penapis</h2><button id="fClr">Kosongkan semua</button></div>
@@ -423,6 +423,7 @@ function bind(ed) {
   app.querySelectorAll('[data-bhg]').forEach(b => b.onclick = () => { ST.bhg[b.dataset.bhg] = !ST.bhg[b.dataset.bhg]; render(true); });
   app.querySelectorAll('[data-aras]').forEach(b => b.onclick = () => { ST.aras[b.dataset.aras] = !ST.aras[b.dataset.aras]; render(true); });
   app.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => { const id = b.dataset.ans; ST.open[id] = !ST.open[id]; b.closest('.q').querySelector('.an').classList.toggle('on', ST.open[id]); });
+  app.querySelectorAll('[data-lapor]').forEach(b => b.onclick = () => lapor(b.dataset.lapor));
   app.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
     const id = b.dataset.add, p = P(), i = p.items.findIndex(e => e.ref === id);
     if (i >= 0) p.items.splice(i, 1);
@@ -524,6 +525,39 @@ async function wordDownload(withSk) {
   wBusy = false;
 }
 /* ---------- amaran kali pertama ---------- */
+/* ---------- lapor soalan bermasalah (emel) ---------- */
+const EMEL = 'ekwanbiz@gmail.com';
+const MASALAH = ['Jawapan/skema salah', 'Soalan salah/typo', 'Rajah salah', 'Lain-lain'];
+function lapor(id) {
+  const q = BYID[id]; if (!q) return;
+  const bs = babsOf(q), t = q.t || ST.t;
+  const m = document.createElement('div');
+  m.className = 'mdl'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'lpT');
+  m.innerHTML = `<div class="mbx lpb"><h2 id="lpT">Lapor soalan</h2>
+    <p class="hint">${esc(id)} · Tingkatan ${t} · Bahagian ${q.bhg}${bs.length ? ' · Bab ' + bs.join(', ') : ''}</p>
+    <fieldset><legend>Jenis masalah</legend>${MASALAH.map((x, i) => `<label><input type="radio" name="lpJ" value="${esc(x)}"${i ? '' : ' checked'}> ${esc(x)}</label>`).join('')}</fieldset>
+    <label for="lpC">Catatan (tidak wajib)</label><textarea id="lpC" rows="3" placeholder="cth. jawapan sepatutnya C, bukan B"></textarea>
+    <label for="lpN">Nama guru (tidak wajib)</label><input id="lpN" autocomplete="name">
+    <div class="mft"><button class="ck" id="lpX">Batal</button><button class="ck" id="lpM">Aplikasi emel lain</button><button class="ck pri" id="lpG">Hantar melalui Gmail</button></div></div>`;
+  document.body.appendChild(m);
+  try { m.querySelector('#lpN').value = localStorage.getItem('banksoalan-nama') || ''; } catch (e) {}
+  const isi = () => {
+    const j = m.querySelector('[name=lpJ]:checked').value, c = m.querySelector('#lpC').value.trim(), n = m.querySelector('#lpN').value.trim();
+    try { localStorage.setItem('banksoalan-nama', n); } catch (e) {}
+    const su = `[Bank Soalan] Laporan ${id} · ${j}`;
+    const body = `ID soalan: ${id}\nTingkatan: ${t}\nBahagian: ${q.bhg}\nBab: ${bs.map(b => b + ' ' + (BAB[t][b - 1] || '')).join(', ') || '-'}\nJenis masalah: ${j}\nCatatan: ${c || '-'}\nNama guru: ${n || '-'}\n`;
+    return { su, body };
+  };
+  const tutup = () => m.remove();
+  m.querySelector('#lpX').onclick = tutup;
+  m.querySelector('#lpG').onclick = () => { const { su, body } = isi();
+    window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${EMEL}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener'); tutup(); toast('Gmail dibuka. Tekan Hantar di Gmail.'); };
+  m.querySelector('#lpM').onclick = () => { const { su, body } = isi();
+    location.href = `mailto:${EMEL}?subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`; tutup(); };
+  m.onkeydown = e => { if (e.key === 'Escape') tutup(); };
+  m.onclick = e => { if (e.target === m) tutup(); };
+  m.querySelector('[name=lpJ]').focus();
+}
 function amaran() {
   const m = document.createElement('div');
   m.className = 'mdl'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'amT');

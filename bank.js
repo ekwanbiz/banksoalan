@@ -416,8 +416,8 @@ function viewUtama() {
   const senarai = kertas.length ? `<ul class="lpl">${kertas.slice(0, 4).map(p => `<li><span><b>${esc(p.nama)}</b><small>${isiKertas(p)} soalan · ${STR[stOf(p)]}</small></span><button class="ck sm" data-sambung="${p.id}">Sambung</button></li>`).join('')}</ul>`
     : '<p class="hint">Belum ada kertas. Pilih tingkatan di atas untuk mula.</p>';
   return `<main class="wrap lp">
-    <section class="lph"><h1>Bank Soalan Matematik</h1>
-      <p>Soalan format UASA untuk Tingkatan 1 hingga 3. Pilih tingkatan, tandakan soalan, kemudian cetak kertas soalan beserta skema jawapan.</p></section>
+    <section class="lph"><img src="icons/logo-sekolah.png" width="140" height="133" alt="Logo SMK Rantau Panjang">
+      <p class="lps1">SMK RANTAU PANJANG</p><h1>BANK SOALAN MATEMATIK</h1></section>
     <div class="lpg">${kad}</div>
     <div class="lpb2">
       <section class="lpk" aria-label="Kertas saya"><h2>KERTAS SAYA</h2>${senarai}
@@ -561,10 +561,7 @@ async function wordDownload(withSk) {
   wBusy = false;
 }
 /* ---------- amaran kali pertama ---------- */
-const AKEY = 'terokamath-bank-setuju';
-function amaran(lihat) {
-  let ok = false; try { ok = localStorage.getItem(AKEY) === '1'; } catch (e) {}
-  if (ok && !lihat) return;
+function amaran() {
   const m = document.createElement('div');
   m.className = 'mdl'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'amT');
   m.innerHTML = `<div class="mbx"><h2 id="amT">Sebelum mula</h2>
@@ -574,14 +571,12 @@ function amaran(lihat) {
     <p>Muat turun fail <b>Word</b> sebagai simpanan selepas siap menyusun.</p>
     <h3>⚠ Soalan bank dikongsi dengan guru lain</h3>
     <p>Soalan dalam bank ini terbuka kepada semua guru yang menggunakan laman ini. Guru lain mungkin guna soalan yang sama, dan murid mungkin pernah melihatnya. Untuk peperiksaan, <b>ubah suai</b> soalan atau gunakan soalan sendiri.</p>
-    ${ok ? '<div class="mft"><button class="ck pri" id="amGo">Tutup</button></div>'
-      : '<label class="mck"><input type="checkbox" id="amCk"> Saya faham dan bersetuju.</label><div class="mft"><button class="ck pri" id="amGo" disabled>Teruskan</button></div>'}</div>`;
+    <div class="mft"><button class="ck pri" id="amGo">Tutup</button></div></div>`;
   document.body.appendChild(m);
-  const go = m.querySelector('#amGo'), ck = m.querySelector('#amCk');
-  if (ck) { ck.onchange = () => { go.disabled = !ck.checked; }; ck.focus(); } else go.focus();
-  go.onclick = () => { if (ck) { if (!ck.checked) return; try { localStorage.setItem(AKEY, '1'); } catch (e) {} } m.remove(); };
-  if (ok) m.onkeydown = e => { if (e.key === 'Escape') m.remove(); };
+  const go = m.querySelector('#amGo'); go.focus();
+  go.onclick = () => m.remove();
+  m.onkeydown = e => { if (e.key === 'Escape') m.remove(); };
 }
 window.addEventListener('hashchange', () => render());
 window.addEventListener('afterprint', () => document.body.classList.remove('printing'));
-load(); render(); amaran();
+load(); render();

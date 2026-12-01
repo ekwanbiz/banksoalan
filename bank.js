@@ -198,7 +198,7 @@ function viewKP() {
     <div class="ks"><b>Soalan dalam kertas</b>${p.items.length ? p.items.map((e, i) => { const q = resolve(e); if (!q) return '';
       const bs = babsOf(q); return `<div class="ki"><span class="b">${q.bhg}</span><span class="t">${bs.length ? 'Bab ' + bs.join(', ') + (bs.length === 1 ? ' · ' + esc(BAB[q.t || ST.t][bs[0] - 1] || '') : '') : 'Soalan sendiri'}</span><span class="m">${marksOf(q)}m</span><button data-rmi="${i}" aria-label="Buang soalan dari kertas">✕</button></div>`; }).join('') : '<p class="hint">Belum ada soalan. Tekan “+ Tambah” pada soalan.</p>'}</div>
     <a class="ck pri btn" href="#/kertas">Susun, edit &amp; cetak</a>
-    <p class="hint">Disimpan dalam pelayar komputer ini. <a href="#" id="kAm">Amaran &amp; simpanan</a></p></aside>`;
+    <p class="hint awk">⚠ Disimpan dalam pelayar komputer ini sahaja. Muat turun Word sebagai simpanan. <a href="#" id="kAm">Amaran &amp; simpanan</a></p></aside>`;
 }
 function viewBank() {
   const list = filtered(), babs = BAB[ST.t];
@@ -310,6 +310,7 @@ function viewEdit() {
   const fld = (key, lab, ph, cls) => `<label${cls ? ` class="${cls}"` : ''}>${lab}<input data-h="${key}" value="${esc(K[key])}" placeholder="${ph || ''}"></label>`;
   return `<div class="ed"><div class="edtop"><a class="ck sm" href="#/t/${tingOf(P())}">← Bank soalan</a><span class="sp"><button class="ck pri" id="pSoal">🖨 Cetak kertas soalan</button><button class="ck" id="pSkema">🖨 Cetak skema</button><button class="ck" id="wSoal" title="Muat turun kertas soalan sebagai Word (.docx)">⬇ Word soalan</button><button class="ck" id="wSkema" title="Muat turun skema sebagai Word (.docx)">⬇ Word skema</button></span></div>
     <h1 contenteditable="true" id="eNama">${esc(p.nama)}</h1>
+    <div class="awas" role="note"><b>⚠ Kertas ini disimpan dalam pelayar komputer ini sahaja.</b> Ia boleh hilang jika data pelayar dipadam, atau tiada jika cikgu buka di komputer lain. Selepas siap, tekan <b>⬇ Word soalan</b> dan <b>⬇ Word skema</b> untuk simpan salinan.</div>
     <div class="set"><div><span class="lb">STRUKTUR</span><span class="seg">${Object.keys(STR).map(s => `<button data-st="${s}" aria-pressed="${st === s}">${STR[s]}</button>`).join('')}</span></div>
       <div><span class="lb">BAHASA</span><button class="chip" id="eDw" aria-pressed="${dw}" style="--c:var(--blue)">${dw ? '✓ ' : ''}Dwibahasa (BM + BI)</button></div></div>
     <details class="hdr"${k.buka === false ? '' : ' open'} id="eKul"><summary>Kulit kertas <small>semua boleh diubah ikut format sekolah</small></summary><div class="hg">

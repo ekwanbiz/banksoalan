@@ -383,9 +383,8 @@ const route = () => { const h = location.hash, m = h.match(/^#\/t\/([123])/); re
 function render(keep) {
   const y = keep ? window.scrollY : 0, r = route(), ed = r === 'kertas';
   if (r === 'utama') {
-    app.innerHTML = head() + viewUtama();
+    app.innerHTML = viewUtama();
     document.title = 'Bank Soalan Matematik Tingkatan 1–3 (UASA)';
-    document.getElementById('mode').onclick = togMode;
     window.scrollTo(0, y);
     return;
   }

@@ -513,7 +513,7 @@ function bindEdit() {
   document.getElementById('wSkema').onclick = () => wordDownload(true);
 }
 /* ---------- muat turun Word: pustaka dimuat hanya bila perlu ---------- */
-const loadJS = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+const loadJS = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src + '?v=' + (window.BSV || ''); s.onload = ok; s.onerror = no; document.head.appendChild(s); });
 let wBusy = false;
 async function wordDownload(withSk) {
   if (wBusy) return; wBusy = true;

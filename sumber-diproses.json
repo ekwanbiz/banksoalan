@@ -1009,6 +1009,47 @@
     "T2S20-C06"
    ],
    "nota": "2 set KPM dalam satu fail (Set 1 tidak lengkap, Bahagian C hilang). Bahagian A kedua-dua set banyak bertindih; digabung menjadi satu set lengkap. Soalan rajah/lukis diganti maklumat bertulis."
+  },
+  {
+   "nama": "T2_UASA-2023-24_Set3.pdf",
+   "nama_asal": "T2_UASA-2023-24_Set3.pdf",
+   "sha16": "ff6c1019fe5d1b23",
+   "tarikh_proses": "2026-12-01",
+   "set": "T2 Set 21",
+   "soalan_ids": [
+    "T2S21-A01",
+    "T2S21-A02",
+    "T2S21-A03",
+    "T2S21-A04",
+    "T2S21-A05",
+    "T2S21-A06",
+    "T2S21-A07",
+    "T2S21-A08",
+    "T2S21-A09",
+    "T2S21-A10",
+    "T2S21-A11",
+    "T2S21-A12",
+    "T2S21-A13",
+    "T2S21-A14",
+    "T2S21-A15",
+    "T2S21-A16",
+    "T2S21-A17",
+    "T2S21-A18",
+    "T2S21-A19",
+    "T2S21-A20",
+    "T2S21-B01",
+    "T2S21-B02",
+    "T2S21-B03",
+    "T2S21-B04",
+    "T2S21-B05",
+    "T2S21-C01",
+    "T2S21-C02",
+    "T2S21-C03",
+    "T2S21-C04",
+    "T2S21-C05",
+    "T2S21-C06"
+   ],
+   "nota": "Kertas model 2023/2024 Set 3 (imbasan bertext). Soalan rajah, plot graf dan lukis graf diganti maklumat bertulis."
   }
  ]
 }

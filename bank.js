@@ -380,7 +380,7 @@ function printPaper(withSk) {
 let tt; function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
 const isLight = () => document.documentElement.classList.contains('light');
 function head() {
-  return `<header class="top"><a class="brand" href="#/"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#15162A"/><circle cx="256" cy="256" r="178" fill="none" stroke="#2B2C4A" stroke-width="14"/><polygon points="256,62 290,222 256,256 222,222" fill="#2EE6A6"/><polygon points="450,256 290,290 256,256 290,222" fill="#FF8A3D"/><polygon points="256,450 222,290 256,256 290,290" fill="#B57BFF"/><polygon points="62,256 222,222 256,256 222,290" fill="#FFC93C"/><circle cx="256" cy="256" r="24" fill="#FFFFFF"/></svg><b>Bank<span>Soalan</span></b><small>Matematik KSSM</small></a>
+  return `<header class="top"><a class="brand" href="#/"><img class="lgs" src="icons/logo-sekolah.png" width="40" height="40" alt="Logo SMK Rantau Panjang"><b>Bank<span>Soalan</span></b><small>Matematik KSSM</small></a>
     <button class="ck sq" id="mode" aria-label="${isLight() ? 'Tukar ke mod gelap' : 'Tukar ke mod cerah'}">${isLight() ? '☾' : '☀'}</button></header>`;
 }
 const route = () => { const h = location.hash, m = h.match(/^#\/t\/([123])/); return h.startsWith('#/kertas') ? 'kertas' : m ? +m[1] : 'utama'; };

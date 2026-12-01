@@ -391,7 +391,6 @@ function render(keep) {
     app.innerHTML = head() + viewUtama();
     document.title = 'Bank Soalan Matematik Tingkatan 1–3 (UASA)';
     document.getElementById('mode').onclick = togMode;
-    bindUtama();
     window.scrollTo(0, y);
     return;
   }
@@ -404,47 +403,18 @@ function render(keep) {
 const togMode = () => { const l = !isLight(); document.documentElement.classList.toggle('light', l); try { localStorage.setItem('mathmotion-mode', l ? 'cerah' : 'gelap'); } catch (e) {} render(true); };
 
 /* ---------- laman utama: pilih tingkatan ---------- */
-const TWARNA = { 1: 'var(--R)', 2: 'var(--blue)', 3: 'var(--B)' };
-const setsOf = t => new Set(DATA[t].map(q => q.id.split('-')[0])).size;
-const isiKertas = p => p.items.length;
 function viewUtama() {
-  const kertas = D.papers.filter(p => isiKertas(p) > 0);
-  const kad = [1, 2, 3].map(t => `<a class="lpc" href="#/t/${t}" style="--c:${TWARNA[t]}">
-      <span class="lpn">${t}</span><b>Tingkatan ${t}</b>
-      <span class="lpd">${setsOf(t)} set · ${DATA[t].length} soalan</span>
-      <span class="lpx">${t === 1 ? 'Bab ikut KP2027' : 'Bab ikut KSSM'}</span>
-      <span class="go">Pilih soalan →</span></a>`).join('');
-  const senarai = kertas.length ? `<ul class="lpl">${kertas.slice(0, 4).map(p => `<li><span><b>${esc(p.nama)}</b><small>${isiKertas(p)} soalan · ${STR[stOf(p)]}</small></span><button class="ck sm" data-sambung="${p.id}">Sambung</button></li>`).join('')}</ul>`
-    : '<p class="hint">Belum ada kertas. Pilih tingkatan di atas untuk mula.</p>';
   return `<main class="wrap lp">
     <section class="lph"><img src="icons/logo-sekolah.png" width="140" height="133" alt="Logo SMK Rantau Panjang">
       <p class="lps1">SMK RANTAU PANJANG</p><h1>BANK SOALAN MATEMATIK</h1></section>
-    <div class="lpg">${kad}</div>
-    <div class="lpb2">
-      <section class="lpk" aria-label="Kertas saya"><h2>KERTAS SAYA</h2>${senarai}
-        <label class="ck sm lpi">Import kertas dari fail<input type="file" id="impF" accept=".json,application/json" hidden></label>
-        <p class="hint">Kertas disimpan dalam pelayar komputer ini sahaja.</p></section>
-      <section class="lpk" aria-label="Cara guna"><h2>CARA GUNA</h2>
-        <ol class="lps"><li><b>1</b><span>Pilih tingkatan, tapis ikut bab, bahagian dan aras.</span></li><li><b>2</b><span>Tekan <i>+ Kertas</i> pada soalan yang dikehendaki.</span></li><li><b>3</b><span>Susun, edit, kemudian cetak atau muat turun Word.</span></li></ol></section>
-    </div>
+    <section class="lpk lpcg" aria-label="Cara guna"><h2>CARA GUNA</h2>
+      <ol class="lps"><li><b>1</b><span>Tekan <i>Masuk</i>, kemudian pilih Tingkatan 1, 2 atau 3.</span></li>
+        <li><b>2</b><span>Tapis soalan ikut bab, bahagian, aras atau kata kunci.</span></li>
+        <li><b>3</b><span>Tekan <i>+ Tambah</i> pada soalan yang dikehendaki. Semak nisbah aras 5 : 3 : 2 dalam panel Kertas saya.</span></li>
+        <li><b>4</b><span>Tekan <i>Susun, edit &amp; cetak</i>. Cetak kertas, dan muat turun Word sebagai simpanan.</span></li></ol></section>
+    <a class="ck pri lpm" href="#/t/1">Masuk</a>
     <footer class="lpf">Untuk kegunaan guru · Cikgu Khairul Ikhwan bin Idris · SMK Rantau Panjang, Klang</footer>
   </main>`;
-}
-function bindUtama() {
-  app.querySelectorAll('[data-sambung]').forEach(b => b.onclick = () => { D.cur = b.dataset.sambung; save(); location.hash = '#/kertas'; });
-  const f = document.getElementById('impF');
-  f.onchange = async () => {
-    const file = f.files[0]; if (!file) return;
-    let x; try { x = JSON.parse(await file.text()); } catch (e) { toast('Fail ini tidak boleh dibaca'); return; }
-    const ps = x && Array.isArray(x.papers) ? x.papers : null;
-    if (!ps || !ps.every(p => p && typeof p.nama === 'string' && Array.isArray(p.items))) { toast('Fail ini bukan fail kertas Bank Soalan'); return; }
-    const ada = new Set(D.papers.map(p => p.id)), kosong = D.papers.length === 1 && !D.papers[0].items.length;
-    if (kosong) D.papers = [];
-    let n = 0;
-    ps.forEach(p => { const c = JSON.parse(JSON.stringify(p)); if (!c.id || ada.has(c.id)) c.id = 'k' + Date.now() + '_' + (n); ada.add(c.id); D.papers.push(c); n++; });
-    if (!D.papers.some(p => p.id === D.cur)) D.cur = D.papers[0].id;
-    save(); toast(`${n} kertas diimport`); render(true);
-  };
 }
 function bind(ed) {
   document.getElementById('mode').onclick = togMode;

@@ -68,7 +68,7 @@ function load() {
 }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { toast('Storan penuh'); } };
 const P = () => D.papers.find(p => p.id === D.cur);
-const ST = { t: 2, bab: 0, dw: false, bhg: { A: true, B: true, C: true }, aras: { R: true, S: true, T: true }, open: {} };
+const ST = { t: 2, bab: [], dw: false, bhg: {}, aras: {}, kbat: false, cari: '', open: {} };
 const stOf = p => STR[p.st] ? p.st : 'ABC';
 const tingOf = p => { const r = p.items.find(e => e.ref && BYID[e.ref]); return r ? BYID[r.ref].t : ST.t; };
 const onOf = (p, k) => { const o = (p.kepala || {}).on || {}; return k in o ? !!o[k] : !!DEFON[stOf(p)][k]; };
@@ -170,12 +170,19 @@ function why(q) {
 
 /* ---------- halaman utama bank ---------- */
 const inPaper = id => P().items.some(e => e.ref === id);
-const filtered = () => DATA[ST.t].filter(q => ST.bhg[q.bhg] && (!ST.bab || babsOf(q).includes(ST.bab)) && arasSet(q).some(a => ST.aras[a]));
+const pilih = o => Object.keys(o).filter(k => o[k]);
+const teksCari = q => [q.q, q.qe, ...(q.pil || []), ...(q.parts || []).map(p => p.q)].map(x => String(x || '')).join(' ').toLowerCase();
+function filtered() {
+  const b = pilih(ST.bhg), a = pilih(ST.aras), c = ST.cari.trim().toLowerCase();
+  return DATA[ST.t].filter(q => (!b.length || b.includes(q.bhg)) && (!ST.bab.length || babsOf(q).some(x => ST.bab.includes(x)))
+    && (!a.length || arasSet(q).some(x => a.includes(x))) && (!ST.kbat || q.kbat) && (!c || teksCari(q).includes(c)));
+}
 function paperStats(p) {
   const s = { A: 0, B: 0, C: 0, m: 0, R: 0, S: 0, T: 0 };
   printable(p).forEach(({ q }) => { s[q.bhg]++; s.m += marksOf(q); const a = arasMarks(q); s.R += a.R; s.S += a.S; s.T += a.T; });
   return s;
 }
+const SAS = { R: 50, S: 30, T: 20 };
 function viewKP() {
   const p = P(), s = paperStats(p), tot = s.R + s.S + s.T || 1, pc = k => s.m ? Math.round(s[k] / tot * 100) : 0;
   return `<aside class="kp" aria-label="Kertas saya"><h2>KERTAS SAYA</h2>
@@ -186,22 +193,37 @@ function viewKP() {
     <div class="sec"><span>Jumlah markah</span><b>${s.m}</b></div>
     <p class="hint" style="margin-top:10px">Aras ikut markah (sasaran 5 : 3 : 2)</p>
     <div class="bar">${['R', 'S', 'T'].map(k => `<i style="width:${pc(k)}%;background:${ARAS[k][1]}"></i>`).join('')}</div>
-    <div class="lg"><span style="color:var(--R)">R ${pc('R')}%</span><span style="color:var(--S)">S ${pc('S')}%</span><span style="color:var(--T)">T ${pc('T')}%</span></div>
+    ${['R', 'S', 'T'].map(k => { const d = pc(k) - SAS[k], ok = Math.abs(d) <= 5;
+      return `<div class="ar"><i style="background:${ARAS[k][1]}"></i><span>${ARAS[k][0]} (${SAS[k]}%)</span><b>${pc(k)}%</b><em class="${ok ? 'ok' : 'no'}">${!s.m ? '' : ok ? '✓ OK' : d > 0 ? 'lebih' : 'kurang'}</em></div>`; }).join('')}
+    <div class="ks"><b>Soalan dalam kertas</b>${p.items.length ? p.items.map((e, i) => { const q = resolve(e); if (!q) return '';
+      const bs = babsOf(q); return `<div class="ki"><span class="b">${q.bhg}</span><span class="t">${bs.length ? 'Bab ' + bs.join(', ') + (bs.length === 1 ? ' · ' + esc(BAB[q.t || ST.t][bs[0] - 1] || '') : '') : 'Soalan sendiri'}</span><span class="m">${marksOf(q)}m</span><button data-rmi="${i}" aria-label="Buang soalan dari kertas">✕</button></div>`; }).join('') : '<p class="hint">Belum ada soalan. Tekan “+ Tambah” pada soalan.</p>'}</div>
     <a class="ck pri btn" href="#/kertas">Susun, edit &amp; cetak</a>
     <p class="hint">Disimpan dalam pelayar komputer ini. <a href="#" id="kAm">Amaran &amp; simpanan</a></p></aside>`;
 }
 function viewBank() {
   const list = filtered(), babs = BAB[ST.t];
+  const cp = (k, v, l) => `<button class="fx" data-rm="${k}:${v}" aria-label="Buang penapis ${esc(l)}">${esc(l)} ✕</button>`;
+  const chips = pilih(ST.bhg).map(k => cp('bhg', k, 'Bahagian ' + k)).concat(pilih(ST.aras).map(k => cp('aras', k, ARAS[k][0])),
+    ST.bab.map(n => cp('bab', n, 'Bab ' + n)), ST.kbat ? [cp('kbat', 1, 'KBAT')] : [], ST.cari.trim() ? [cp('cari', 1, '“' + ST.cari.trim() + '”')] : []).join('');
   const cards = list.map(q => `<article class="q${inPaper(q.id) ? ' on' : ''}" data-id="${q.id}">${tags(q)}${body(q, { dw: ST.dw })}
       <div class="an${ST.open[q.id] ? ' on' : ''}">${skema(q)}${why(q) ? `<span class="why">Aras: ${esc(why(q))}</span>` : ''}</div>
-      <div class="rw"><button class="ck sm" data-ans="${q.id}">Jawapan</button><button class="ck sm${inPaper(q.id) ? ' in' : ''}" data-add="${q.id}">${inPaper(q.id) ? '✓ Dalam kertas' : '+ Kertas'}</button></div></article>`).join('');
+      <div class="rw"><button class="ck sm" data-ans="${q.id}">Jawapan</button><button class="ck sm${inPaper(q.id) ? ' in' : ''}" data-add="${q.id}">${inPaper(q.id) ? '✓ Dalam kertas' : '+ Tambah'}</button></div></article>`).join('');
   return `<div class="tabs" role="tablist">${[1, 2, 3].map(t => `<button role="tab" data-t="${t}" aria-selected="${ST.t === t}"><b>${t}</b><small>TINGKATAN</small></button>`).join('')}</div>
-    <div class="fl"><select id="fBab" aria-label="Bab"><option value="0">Semua bab</option>${babs.map((b, i) => `<option value="${i + 1}"${ST.bab === i + 1 ? ' selected' : ''}>Bab ${i + 1} · ${esc(b)}</option>`).join('')}</select>
-      ${['A', 'B', 'C'].map(k => `<button class="chip" data-bhg="${k}" aria-pressed="${ST.bhg[k]}" style="--c:${BHG[k][2]}">${k} · ${BHG[k][1]}</button>`).join('')}<span class="sep"></span>
-      ${['R', 'S', 'T'].map(k => `<button class="chip" data-aras="${k}" aria-pressed="${ST.aras[k]}" style="--c:${ARAS[k][1]}">${ARAS[k][0]}</button>`).join('')}<span class="sep"></span>
-      <button class="chip" id="fDw" aria-pressed="${ST.dw}" style="--c:var(--blue)">Dwibahasa</button>
-      <span class="cnt">${list.length} soalan</span></div>
-    <div class="g"><section aria-label="Senarai soalan">${cards || `<div class="empty">${DATA[ST.t].length ? 'Tiada soalan bagi tapisan ini.' : `Belum ada soalan untuk Tingkatan ${ST.t}.<br>Akan ditambah tidak lama lagi.`}</div>`}</section>${viewKP()}</div>`;
+    <div class="g3"><aside class="fp" aria-label="Penapis">
+      <div class="fh"><h2>Penapis</h2><button id="fClr">Kosongkan semua</button></div>
+      <label class="fk" for="fCari">CARI KATA KUNCI</label>
+      <input id="fCari" type="search" value="${esc(ST.cari)}" placeholder="cth. nisbah, purata" autocomplete="off">
+      <div class="fk">BAHAGIAN</div>
+      <div class="fb">${['A', 'B', 'C'].map(k => `<button class="chip" data-bhg="${k}" aria-pressed="${!!ST.bhg[k]}" style="--c:${BHG[k][2]}" title="${BHG[k][1]}">${k}</button>`).join('')}</div>
+      <div class="fk">ARAS</div>
+      <div class="fb">${['R', 'S', 'T'].map(k => `<button class="chip" data-aras="${k}" aria-pressed="${!!ST.aras[k]}" style="--c:${ARAS[k][1]}">${ARAS[k][0]}</button>`).join('')}</div>
+      <div class="fk">BAB</div>
+      <div class="fbab">${babs.map((b, i) => { const n = i + 1, c = DATA[ST.t].filter(q => babsOf(q).includes(n)).length;
+        return `<label class="${ST.bab.includes(n) ? 'on' : ''}"><input type="checkbox" data-bab="${n}"${ST.bab.includes(n) ? ' checked' : ''}><span>${n}. ${esc(b)}</span><small>${c}</small></label>`; }).join('')}</div>
+      <label class="fc"><input type="checkbox" id="fKbat"${ST.kbat ? ' checked' : ''}> KBAT sahaja</label>
+      <label class="fc"><input type="checkbox" id="fDw"${ST.dw ? ' checked' : ''}> Papar Bahasa Inggeris</label>
+    </aside>
+    <section aria-label="Senarai soalan"><div class="fa"><b>${list.length} soalan</b>${chips}</div>${cards || `<div class="empty">${DATA[ST.t].length ? 'Tiada soalan bagi tapisan ini.' : `Belum ada soalan untuk Tingkatan ${ST.t}.<br>Akan ditambah tidak lama lagi.`}</div>`}</section>${viewKP()}</div>`;
 }
 
 /* ---------- susunan kertas ---------- */
@@ -426,9 +448,15 @@ function bindUtama() {
 function bind(ed) {
   document.getElementById('mode').onclick = togMode;
   if (ed) return bindEdit();
-  app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { if (ST.t !== +b.dataset.t) ST.bab = 0; location.hash = '#/t/' + b.dataset.t; });
-  document.getElementById('fBab').onchange = e => { ST.bab = +e.target.value; render(true); };
-  document.getElementById('fDw').onclick = () => { ST.dw = !ST.dw; render(true); };
+  app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { if (ST.t !== +b.dataset.t) ST.bab = []; location.hash = '#/t/' + b.dataset.t; });
+  app.querySelectorAll('[data-bab]').forEach(c => c.onchange = () => { const n = +c.dataset.bab; ST.bab = c.checked ? ST.bab.concat(n) : ST.bab.filter(x => x !== n); render(true); });
+  document.getElementById('fDw').onchange = e => { ST.dw = e.target.checked; render(true); };
+  document.getElementById('fKbat').onchange = e => { ST.kbat = e.target.checked; render(true); };
+  document.getElementById('fClr').onclick = () => { Object.assign(ST, { bab: [], bhg: {}, aras: {}, kbat: false, cari: '' }); render(true); };
+  document.getElementById('fCari').oninput = e => { ST.cari = e.target.value; const pos = e.target.selectionStart; render(true); const n = document.getElementById('fCari'); n.focus(); n.setSelectionRange(pos, pos); };
+  app.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const [k, v] = b.dataset.rm.split(':');
+    if (k === 'bab') ST.bab = ST.bab.filter(x => x !== +v); else if (k === 'kbat') ST.kbat = false; else if (k === 'cari') ST.cari = ''; else ST[k][v] = false; render(true); });
+  app.querySelectorAll('[data-rmi]').forEach(b => b.onclick = () => { P().items.splice(+b.dataset.rmi, 1); save(); render(true); });
   app.querySelectorAll('[data-bhg]').forEach(b => b.onclick = () => { ST.bhg[b.dataset.bhg] = !ST.bhg[b.dataset.bhg]; render(true); });
   app.querySelectorAll('[data-aras]').forEach(b => b.onclick = () => { ST.aras[b.dataset.aras] = !ST.aras[b.dataset.aras]; render(true); });
   app.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => { const id = b.dataset.ans; ST.open[id] = !ST.open[id]; b.closest('.q').querySelector('.an').classList.toggle('on', ST.open[id]); });

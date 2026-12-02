@@ -599,6 +599,14 @@ function amaran() {
   go.onclick = () => m.remove();
   m.onkeydown = e => { if (e.key === 'Escape') m.remove(); };
 }
-window.addEventListener('hashchange', () => render());
+// Bila dibuka dalam Google Sites (iframe): butang buka app dalam tab penuh
+let dlmFrame = false; try { dlmFrame = window.self !== window.top; } catch (e) { dlmFrame = true; }
+function bukaPenuh() {
+  if (!dlmFrame) return;
+  let a = document.getElementById('bpf');
+  if (!a) { a = document.createElement('a'); a.id = 'bpf'; a.className = 'ck sm bpf'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Buka penuh ↗'; a.title = 'Buka app dalam tab baharu (skrin penuh)'; document.body.appendChild(a); }
+  a.href = location.href;
+}
+window.addEventListener('hashchange', () => { render(); bukaPenuh(); });
 window.addEventListener('afterprint', () => document.body.classList.remove('printing'));
-load(); render();
+load(); render(); bukaPenuh();

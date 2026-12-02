@@ -178,6 +178,7 @@
       const bin = atob(url.split(',')[1]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
       res({ data: u, w: im.width, h: im.height }); }; im.onerror = () => res(null); im.src = url; });
   }
+  let NOTA = null; // nota halaman bercetak: footer halaman kulit
   function cover(p, secs, withSk, logo) {
     const K = kepala(p), dw = !!p.dw, on = k => onOf(p, k), B = [], C = D.AlignmentType.CENTER;
     if (on('logo') && logo) { const h = 90, w = Math.round(logo.w * h / logo.h); B.push(Pg([new D.ImageRun({ type: 'png', data: logo.data, transformation: { width: w, height: h } })], { alignment: C, spacing: { after: 120 } })); }
@@ -212,7 +213,11 @@
         cell([pm, Pg([])], { width: { size: 4300, type: D.WidthType.DXA }, margins: { left: 0, right: 0, top: 0, bottom: 0 } })] })] }), Pg([]));
     } else if (ar.length) B.push(...ar, Pg([]));
     else if (pm) B.push(pm, Pg([]));
-    if (on('nota') && K.nota) B.push(Pg([R(K.nota, { size: 19 })], { alignment: C, spacing: { before: 240 } }));
+    if (on('nota') && K.nota) {
+      const np = [Pg([R(K.nota, { size: 19 })], { alignment: C, spacing: { after: 0 } }),
+        ...(dw && (p.kepala || {}).nota == null ? [Pg([R('This question paper consists of ___ printed pages.', { size: 18, italics: true })], { alignment: C, spacing: { after: 0 } })] : [])];
+      if (on('kulit')) NOTA = np; else B.push(Pg([], { spacing: { before: 120 } }), ...np);
+    }
     if (on('kulit')) B.push(Pg([new D.PageBreak()]));
     return B;
   }
@@ -257,6 +262,7 @@
     const p = P(), st = stOf(p), dw = !!p.dw, secs = sections(p).filter(s => s.rows.length);
     if (!secs.length) { toast('Kertas masih kosong'); return; }
     const imgs = withSk ? {} : await prepImgs(secs);
+    NOTA = null;
     const ch = cover(p, secs, withSk, await logoImg(kepala(p).logo));
     let first = true;
     secs.forEach(({ b, rows }) => {
@@ -274,10 +280,11 @@
     });
     if (!withSk && onOf(p, 'tamat')) ch.push(Pg([R('KERTAS SOALAN TAMAT', { bold: true }), ...(dw ? [new D.TextRun({ break: 1 }), R('END OF QUESTION PAPER', { bold: true, italics: true })] : [])], { alignment: D.AlignmentType.CENTER, spacing: { before: 360 } }));
     const doc = new D.Document({
-      creator: 'TerokaMath', title: p.nama,
+      creator: 'Bank Soalan Matematik', title: p.nama,
       styles: { default: { document: { run: { font: 'Arial', size: 22 } } } },
-      sections: [{ properties: { page: { size: { width: A4W, height: 16838 }, margin: { top: MG, bottom: MG, left: MG, right: MG } } },
-        footers: { default: new D.Footer({ children: [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [new D.TextRun({ children: [D.PageNumber.CURRENT], size: 18 })] })] }) },
+      sections: [{ properties: { titlePage: !!NOTA, page: { size: { width: A4W, height: 16838 }, margin: { top: MG, bottom: MG, left: MG, right: MG } } },
+        footers: { default: new D.Footer({ children: [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [new D.TextRun({ children: [D.PageNumber.CURRENT], size: 18 })] })] }),
+          ...(NOTA ? { first: new D.Footer({ children: NOTA }) } : {}) },
         children: ch }]
     });
     const blob = await D.Packer.toBlob(doc);

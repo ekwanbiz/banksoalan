@@ -361,7 +361,7 @@ function coverHTML(p, secs, withSk) {
   const ar = on('arahan') && K.arahan.length ? `<div class="ar"><b>${bi(dw, 'ARAHAN', 'INSTRUCTIONS')}:</b><ol>${K.arahan.map(a => `<li>${esc(a[0])}${dw && a[1] ? `<div class="en">${esc(a[1])}</div>` : ''}</li>`).join('')}</ol></div>` : '';
   const pm = on('pem') ? pemHTML(secs, dw) : '';
   if (ar || pm) h += `<div class="cvG${ar && pm ? '' : ' one'}">${ar}${pm}</div>`;
-  if (on('nota') && K.nota) h += `<div class="cvN">${esc(K.nota)}</div>`;
+  if (on('nota') && K.nota) h += `<div class="cvN">${esc(K.nota)}${dw && (p.kepala || {}).nota == null ? '<br><i>This question paper consists of ___ printed pages.</i>' : ''}</div>`;
   return h + '</div>';
 }
 function printPaper(withSk) {

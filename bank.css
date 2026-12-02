@@ -307,3 +307,6 @@ a{color:var(--brandM)}
 
 .dwg>.qt{margin-bottom:4px}
 .dwg>.qt.sm1{border-left:3px solid var(--line);padding-left:8px}
+
+#print .cv.pg{display:flex;flex-direction:column;min-height:258mm}
+#print .cv.pg .cvN{margin-top:auto;padding-top:12px}

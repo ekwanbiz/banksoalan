@@ -20,10 +20,10 @@ const BHG = { A: ['A', 'Objektif', 'var(--A)'], B: ['B', 'Pelbagai bentuk', 'var
 const ARAS = { R: ['Rendah', 'var(--R)'], S: ['Sederhana', 'var(--S)'], T: ['Tinggi', 'var(--T)'] };
 const JENIS = { bp: 'Benar/Palsu', tanda: 'Tandakan', bulat: 'Bulatkan', garis: 'Gariskan', isi: 'Isi tempat kosong', pad: 'Padanan', label: 'Label', jadual: 'Lengkapkan jadual' };
 const STR = { ABC: 'Bahagian A, B, C', A: 'Bahagian A sahaja', kuiz: 'Tanpa bahagian (Kuiz)' };
-const ON = { logo: 'Logo', kotak: 'Mata pelajaran & masa', nama: 'Nama & kelas', kp: 'No. Kad Pengenalan', jangan: '“Jangan buka…”', arahan: 'Arahan', pem: 'Jadual pemeriksa', nota: 'Nota halaman', kulit: 'Kulit satu halaman', tamat: '“Kertas soalan tamat”' };
+const ON = { logo: 'Logo', kotak: 'Mata pelajaran & masa', nama: 'Nama & kelas', kp: 'No. Kad Pengenalan', jangan: '“Jangan buka…”', arahan: 'Arahan', pem: 'Jadual pemeriksa', nota: 'Nota halaman', nomsurat: 'Nombor muka surat', kulit: 'Kulit satu halaman', tamat: '“Kertas soalan tamat”' };
 const DEFON = {
-  ABC: { logo: 1, kotak: 1, kp: 1, jangan: 1, nama: 1, arahan: 1, pem: 1, nota: 1, kulit: 1, tamat: 1 },
-  A: { logo: 1, kotak: 1, kp: 0, jangan: 0, nama: 1, arahan: 1, pem: 1, nota: 0, kulit: 0, tamat: 1 },
+  ABC: { logo: 1, kotak: 1, kp: 1, jangan: 1, nama: 1, arahan: 1, pem: 1, nota: 1, nomsurat: 1, kulit: 1, tamat: 1 },
+  A: { logo: 1, kotak: 1, kp: 0, jangan: 0, nama: 1, arahan: 1, pem: 1, nota: 0, nomsurat: 1, kulit: 0, tamat: 1 },
   kuiz: { logo: 1, kotak: 1, kp: 0, jangan: 0, nama: 1, arahan: 1, pem: 0, nota: 0, kulit: 0, tamat: 0 }
 };
 const ROM = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
@@ -251,7 +251,7 @@ function kepala(p) {
   return {
     tajuk: d('tajuk', ''), sekolah: d('sekolah', ''), alamat: d('alamat', ''), mp: d('mp', 'MATEMATIK'), kod: d('kod', ''),
     ting: d('ting', dw ? `TINGKATAN ${t} / FORM ${t}` : `TINGKATAN ${t}`), masa: d('masa', st === 'ABC' ? (dw ? '2 jam / 2 hours' : '2 jam') : ''),
-    tarikh: d('tarikh', ''), logo: k.logo || '', nota: d('nota', 'Kertas soalan ini mengandungi ___ halaman bercetak.'),
+    tarikh: d('tarikh', ''), logo: k.logo || '', nota: d('nota', 'Kertas soalan ini mengandungi ___ halaman bercetak.'), bil: d('bil', ''),
     arahan: k.arahan != null ? String(k.arahan).split('\n').filter(x => x.trim()).map(x => [x, '']) : defAr(st)
   };
 }
@@ -324,7 +324,7 @@ function viewEdit() {
       ${fld('tajuk', 'TAJUK UJIAN', 'UJIAN AKHIR SESI AKADEMIK 2026', 'full')}${fld('sekolah', 'NAMA SEKOLAH', 'SMK …', 'full')}${fld('alamat', 'ALAMAT / DAERAH', '', 'full')}
       <div class="full lg"><span class="lb">LOGO SEKOLAH</span>${K.logo ? `<img src="${K.logo}" alt="Logo sekolah">` : '<span class="hint em">Tiada logo</span>'}
         <label class="ck sm up">${K.logo ? 'Tukar logo' : 'Muat naik logo'}<input type="file" id="eLogo" accept="image/png,image/jpeg,image/webp" hidden></label>${K.logo ? '<button class="ck sm" id="eLogoX">Buang</button>' : ''}</div>
-      ${fld('mp', 'MATA PELAJARAN')}${fld('kod', 'KOD', '50')}${fld('ting', 'TINGKATAN')}${fld('masa', 'MASA', '1 jam')}${fld('tarikh', 'TARIKH')}${fld('nota', 'NOTA BAWAH', '', 'full')}
+      ${fld('mp', 'MATA PELAJARAN')}${fld('kod', 'KOD', '50')}${fld('ting', 'TINGKATAN')}${fld('masa', 'MASA', '1 jam')}${fld('tarikh', 'TARIKH')}${fld('nota', 'NOTA BAWAH', '', 'full')}${fld('bil', 'BILANGAN MUKA SURAT', 'cth. 12 (kosong = ___)')}
       <label class="full">ARAHAN (satu baris satu arahan)<textarea data-h="arahan" rows="5">${esc(K.arahan.map(a => a[0]).join('\n'))}</textarea>
         <span class="arx">${k.arahan != null ? '<button class="ck sm" id="eArR">↺ Arahan asal</button>' : dw ? 'Arahan asal dicetak dengan terjemahan BI.' : ''}</span></label>
       <div class="full chk"><span class="lb">PAPAR</span>${Object.keys(ON).map(o => `<label><input type="checkbox" data-on="${o}"${onOf(p, o) ? ' checked' : ''}> ${ON[o]}</label>`).join('')}</div></div></details>
@@ -345,6 +345,11 @@ function pemHTML(secs, dw) {
     <tr><th>${bi(dw, 'Bahagian', 'Section')}</th><th>${bi(dw, 'Soalan', 'Question')}</th><th>${bi(dw, 'Markah Penuh', 'Full Marks')}</th><th>${bi(dw, 'Markah Diperoleh', 'Marks Obtained')}</th></tr>
     ${rows}<tr><th colspan="2">${bi(dw, 'Jumlah', 'Total')}</th><th>${tot}</th><td></td></tr></table>`;
 }
+/* Nota halaman bercetak: ___ diganti bilangan muka surat jika diisi; baris BI hanya bagi nota asal dalam mod dwibahasa. */
+function notaTxt(p) {
+  const K = kepala(p), n = String(K.bil || '').trim(), f = t => n ? t.replace(/_{2,}/, n) : t;
+  return [f(K.nota), p.dw && (p.kepala || {}).nota == null ? f('This question paper consists of ___ printed pages.') : ''];
+}
 function coverHTML(p, secs, withSk) {
   const K = kepala(p), dw = !!p.dw, on = k => onOf(p, k);
   let h = `<div class="cv${on('kulit') && !withSk ? ' pg' : ''}">`;
@@ -361,7 +366,7 @@ function coverHTML(p, secs, withSk) {
   const ar = on('arahan') && K.arahan.length ? `<div class="ar"><b>${bi(dw, 'ARAHAN', 'INSTRUCTIONS')}:</b><ol>${K.arahan.map(a => `<li>${esc(a[0])}${dw && a[1] ? `<div class="en">${esc(a[1])}</div>` : ''}</li>`).join('')}</ol></div>` : '';
   const pm = on('pem') ? pemHTML(secs, dw) : '';
   if (ar || pm) h += `<div class="cvG${ar && pm ? '' : ' one'}">${ar}${pm}</div>`;
-  if (on('nota') && K.nota) h += `<div class="cvN">${esc(K.nota)}${dw && (p.kepala || {}).nota == null ? '<br><i>This question paper consists of ___ printed pages.</i>' : ''}</div>`;
+  if (on('nota') && K.nota) { const [nb, ne] = notaTxt(p); h += `<div class="cvN">${esc(nb)}${ne ? `<br><i>${esc(ne)}</i>` : ''}</div>`; }
   return h + '</div>';
 }
 function printPaper(withSk) {
@@ -379,7 +384,8 @@ function printPaper(withSk) {
   });
   if (!withSk && onOf(p, 'tamat')) h += `<div class="end">KERTAS SOALAN TAMAT${dw ? '<br><i>END OF QUESTION PAPER</i>' : ''}</div>`;
   h += `<div class="ft">Dijana dengan Bank Soalan Matematik</div>`;
-  document.getElementById('print').innerHTML = h;
+  const pr = document.getElementById('print'); pr.innerHTML = h;
+  pr.className = onOf(p, 'nomsurat') ? (onOf(p, 'kulit') && !withSk ? 'nmk' : 'nm') : '';
   document.body.classList.add('printing');
   setTimeout(() => window.print(), 60);
 }

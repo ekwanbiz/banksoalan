@@ -214,8 +214,8 @@
     } else if (ar.length) B.push(...ar, Pg([]));
     else if (pm) B.push(pm, Pg([]));
     if (on('nota') && K.nota) {
-      const np = [Pg([R(K.nota, { size: 19 })], { alignment: C, spacing: { after: 0 } }),
-        ...(dw && (p.kepala || {}).nota == null ? [Pg([R('This question paper consists of ___ printed pages.', { size: 18, italics: true })], { alignment: C, spacing: { after: 0 } })] : [])];
+      const [nb, ne] = notaTxt(p);
+      const np = [Pg([R(nb, { size: 19 })], { alignment: C, spacing: { after: 0 } }), ...(ne ? [Pg([R(ne, { size: 18, italics: true })], { alignment: C, spacing: { after: 0 } })] : [])];
       if (on('kulit')) NOTA = np; else B.push(Pg([], { spacing: { before: 120 } }), ...np);
     }
     if (on('kulit')) B.push(Pg([new D.PageBreak()]));
@@ -282,9 +282,9 @@
     const doc = new D.Document({
       creator: 'Bank Soalan Matematik', title: p.nama,
       styles: { default: { document: { run: { font: 'Arial', size: 22 } } } },
-      sections: [{ properties: { titlePage: !!NOTA, page: { size: { width: A4W, height: 16838 }, margin: { top: MG, bottom: MG, left: MG, right: MG } } },
-        footers: { default: new D.Footer({ children: [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [new D.TextRun({ children: [D.PageNumber.CURRENT], size: 18 })] })] }),
-          ...(NOTA ? { first: new D.Footer({ children: NOTA }) } : {}) },
+      sections: [{ properties: { titlePage: !!NOTA || (onOf(p, 'kulit') && !withSk), page: { size: { width: A4W, height: 16838 }, margin: { top: MG, bottom: MG, left: MG, right: MG } } },
+        footers: { default: new D.Footer({ children: [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: onOf(p, 'nomsurat') ? [new D.TextRun({ children: [D.PageNumber.CURRENT], size: 18 })] : [] })] }),
+          first: new D.Footer({ children: NOTA || [new D.Paragraph({ children: [] })] }) },
         children: ch }]
     });
     const blob = await D.Packer.toBlob(doc);

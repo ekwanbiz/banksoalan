@@ -310,3 +310,8 @@ a{color:var(--brandM)}
 
 #print .cv.pg{display:flex;flex-direction:column;min-height:258mm}
 #print .cv.pg .cvN{margin-top:auto;padding-top:12px}
+
+#print.nm{page:bernombor}#print.nmk{page:bernomborK}
+@page bernombor{@bottom-center{content:counter(page);font-family:Arial,sans-serif;font-size:9pt}}
+@page bernomborK{@bottom-center{content:counter(page);font-family:Arial,sans-serif;font-size:9pt}}
+@page bernomborK:first{@bottom-center{content:none}}

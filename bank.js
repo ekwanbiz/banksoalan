@@ -591,8 +591,6 @@ function amaran() {
     <p>Kertas dan soalan yang cikgu susun atau tulis disimpan dalam pelayar komputer ini, bukan dalam akaun. Kerja cikgu boleh <b>hilang</b> jika:</p>
     <ul><li>sejarah atau data pelayar dipadam</li><li>cikgu guna komputer atau pelayar lain</li><li>cikgu guna mod inkognito</li></ul>
     <p>Muat turun fail <b>Word</b> sebagai simpanan selepas siap menyusun.</p>
-    <h3>⚠ Soalan bank dikongsi dengan guru lain</h3>
-    <p>Soalan dalam bank ini terbuka kepada semua guru yang menggunakan laman ini. Guru lain mungkin guna soalan yang sama, dan murid mungkin pernah melihatnya. Untuk peperiksaan, <b>ubah suai</b> soalan atau gunakan soalan sendiri.</p>
     <div class="mft"><button class="ck pri" id="amGo">Tutup</button></div></div>`;
   document.body.appendChild(m);
   const go = m.querySelector('#amGo'); go.focus();

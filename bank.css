@@ -314,4 +314,4 @@ a{color:var(--brandM)}
 #print.nm{page:bernombor}#print.nmk{page:bernomborK}
 @page bernombor{@bottom-center{content:counter(page);font-family:Arial,sans-serif;font-size:9pt}}
 @page bernomborK{@bottom-center{content:counter(page);font-family:Arial,sans-serif;font-size:9pt}}
-@page bernomborK:first{@bottom-center{content:none}}
+@page bernomborK:first{counter-reset:page 0;@bottom-center{content:none}}

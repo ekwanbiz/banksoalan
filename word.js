@@ -282,7 +282,7 @@
     const doc = new D.Document({
       creator: 'Bank Soalan Matematik', title: p.nama,
       styles: { default: { document: { run: { font: 'Arial', size: 22 } } } },
-      sections: [{ properties: { titlePage: !!NOTA || (onOf(p, 'kulit') && !withSk), page: { size: { width: A4W, height: 16838 }, margin: { top: MG, bottom: MG, left: MG, right: MG } } },
+      sections: [{ properties: { titlePage: !!NOTA || (onOf(p, 'kulit') && !withSk), page: { ...(onOf(p, 'kulit') && !withSk ? { pageNumbers: { start: 0 } } : {}), size: { width: A4W, height: 16838 }, margin: { top: MG, bottom: MG, left: MG, right: MG } } },
         footers: { default: new D.Footer({ children: [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: onOf(p, 'nomsurat') ? [new D.TextRun({ children: [D.PageNumber.CURRENT], size: 18 })] : [] })] }),
           first: new D.Footer({ children: NOTA || [new D.Paragraph({ children: [] })] }) },
         children: ch }]

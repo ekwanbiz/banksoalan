@@ -177,11 +177,11 @@ BS_T1.push(
     { l: '(a)', m: 2, aras: 'R', kon: 'Mengaplikasi', q: 'Sebuah segi tiga bersudut tegak mempunyai hipotenus 25 cm dan satu sisi 7 cm. Hitung panjang sisi ketiga, <i>x</i> cm.', qe: 'A right-angled triangle has a hypotenuse of 25 cm and a side of 7 cm. Calculate the length of the third side, <i>x</i> cm.',
       sk: 'RT(25² − 7²) <b>K1</b> = 24 <b>N1</b>' },
     { l: '(b)', m: 4, aras: 'R', kon: 'Mengaplikasi', q: 'Data berikut menunjukkan bilangan adik-beradik bagi 21 orang murid.<br>3 &nbsp;1 &nbsp;2 &nbsp;4 &nbsp;2 &nbsp;3 &nbsp;2<br>1 &nbsp;2 &nbsp;3 &nbsp;3 &nbsp;2 &nbsp;4 &nbsp;2<br>2 &nbsp;4 &nbsp;1 &nbsp;2 &nbsp;3 &nbsp;2 &nbsp;3<br>Lengkapkan jadual kekerapan.',
-      qe: 'The data shows the number of siblings of 21 pupils.<br>Complete the frequency table.',
+      qe: 'The data shows the number of siblings of 21 pupils.<br>3 &nbsp;1 &nbsp;2 &nbsp;4 &nbsp;2 &nbsp;3 &nbsp;2<br>1 &nbsp;2 &nbsp;3 &nbsp;3 &nbsp;2 &nbsp;4 &nbsp;2<br>2 &nbsp;4 &nbsp;1 &nbsp;2 &nbsp;3 &nbsp;2 &nbsp;3<br>Complete the frequency table.',
       jadual: { r: [['Bilangan adik-beradik', '1', '2', '3', '4'], ['Gundalan', '?', '?', '?', '?'], ['Kekerapan', '?', '?', '?', '?']], re: ['Number of siblings', 'Tally', 'Frequency'] },
       sk: 'Kekerapan: 3, 9, 6, 3 <b>P4</b>' },
     { l: '(c)', m: 4, aras: 'S', kon: 'Mengaplikasi', q: '(i) Jadual menunjukkan wang simpanan seminggu bagi sekumpulan murid. Tentukan peratusan murid yang menyimpan kurang daripada RM20.<br>(ii) Data berikut menunjukkan jisim, dalam kg, 15 orang murid. Bina satu plot batang-dan-daun.<br>37 &nbsp;42 &nbsp;45 &nbsp;38 &nbsp;51 &nbsp;43 &nbsp;49 &nbsp;56 &nbsp;40 &nbsp;47 &nbsp;35 &nbsp;53 &nbsp;44 &nbsp;58 &nbsp;41',
-      qe: '(i) The table shows the weekly savings of a group of pupils. Determine the percentage of pupils who save less than RM20.<br>(ii) The data shows the masses, in kg, of 15 pupils. Construct a stem-and-leaf plot.',
+      qe: '(i) The table shows the weekly savings of a group of pupils. Determine the percentage of pupils who save less than RM20.<br>(ii) The data shows the masses, in kg, of 15 pupils. Construct a stem-and-leaf plot.<br>37 &nbsp;42 &nbsp;45 &nbsp;38 &nbsp;51 &nbsp;43 &nbsp;49 &nbsp;56 &nbsp;40 &nbsp;47 &nbsp;35 &nbsp;53 &nbsp;44 &nbsp;58 &nbsp;41',
       jadual: { r: [['Simpanan (RM)', '10', '20', '30', '40'], ['Bilangan murid', '6', '9', '3', '2']], re: ['Savings (RM)', 'Number of pupils'] },
       sk: '(i) FR(6|20) × 100% <b>K1</b> = 30% <b>N1</b><br>(ii) 3 | 5 7 8; 4 | 0 1 2 3 4 5 7 9; 5 | 1 3 6 8 (kekunci 3 | 5 bermaksud 35 kg) <b>P2</b>' }] }
 );

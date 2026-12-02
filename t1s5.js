@@ -64,7 +64,7 @@ BS_T1.push(
       kanan: ['1 : 5 : 7', '3 : 2', '2 : 5 : 7', '3 : 5'] }] },
   { id: 'T1S5-B04', bhg: 'B', bab: 2, babs: [1, 2], parts: [
     { l: '(a)', jenis: 'isi', m: 2, aras: 'R', kon: 'Mengaplikasi', q: 'Lengkapkan langkah pembahagian berulang untuk mencari FSTB bagi 24, 60 dan 84.<br>2 | 24, 60, 84<br>2 | 12, 30, ____<br>3 | ____, 15, 21<br>&nbsp;&nbsp;&nbsp;| 2, 5, 7',
-      qe: 'Complete the repeated division steps to find the HCF of 24, 60 and 84.',
+      qe: 'Complete the repeated division steps to find the HCF of 24, 60 and 84.<br>2 | 24, 60, 84<br>2 | 12, 30, ____<br>3 | ____, 15, 21<br>&nbsp;&nbsp;&nbsp;| 2, 5, 7',
       items: [{ t: 'Petak pertama: ____', te: 'First blank: ____', a: '42' }, { t: 'Petak kedua: ____', te: 'Second blank: ____', a: '6' }, { t: 'FSTB = ____', te: 'HCF = ____', a: '12' }] },
     { l: '(b)', jenis: 'isi', m: 2, aras: 'S', kon: 'Mengaplikasi', q: 'Hitung nilai bagi setiap yang berikut.', qe: 'Calculate the value of each of the following.',
       items: [{ t: 'FR(5|6) ÷ FR(10|9) = ____ (pecahan termudah)', te: 'FR(5|6) ÷ FR(10|9) = ____ (simplest fraction)', a: 'FR(3|4)' }, { t: '7.2 × 1.5 ÷ 0.9 = ____', a: '12' }] }] },
@@ -72,7 +72,7 @@ BS_T1.push(
   // ---------------- SET 5 · BAHAGIAN C ----------------
   { id: 'T1S5-C01', bhg: 'C', bab: 1, parts: [
     { l: '(a)', m: 4, aras: 'R', kon: 'Memahami', q: '(i) Bagi pengiraan 12 − (−5) menggunakan garis nombor, nyatakan arah dan bilangan unit pergerakan dari 12, dan hasilnya.<br>(ii) Antara operasi berikut, yang manakah memberi hasil −3?<br>&nbsp;&nbsp;a. 4 − 7 &nbsp; b. 6 − (−3) &nbsp; c. −8 − (−5) &nbsp; d. −10 + 13',
-      qe: '(i) For the calculation 12 − (−5) using a number line, state the direction and number of units moved from 12, and the result.<br>(ii) Which of the following operations give the result −3?',
+      qe: '(i) For the calculation 12 − (−5) using a number line, state the direction and number of units moved from 12, and the result.<br>(ii) Which of the following operations give the result −3?<br>&nbsp;&nbsp;a. 4 − 7 &nbsp; b. 6 − (−3) &nbsp; c. −8 − (−5) &nbsp; d. −10 + 13',
       sk: '(i) Bergerak 5 unit ke kanan <b>P1</b>; 17 <b>P1</b><br>(ii) a dan c <b>P2</b>' },
     { l: '(b)', m: 2, aras: 'S', kon: 'Mengaplikasi', q: 'Suhu sebuah bandar pada waktu pagi ialah −5°C. Suhu itu turun 6°C pada waktu tengah malam, kemudian naik 8°C pada keesokan harinya. Apakah suhu terkini?', qe: 'The temperature of a town in the morning is −5°C. It drops 6°C at midnight, then rises 8°C the next day. What is the latest temperature?',
       sk: '−5 − 6 + 8 <b>K1</b> = −3°C <b>N1</b>' },

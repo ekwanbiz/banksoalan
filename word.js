@@ -103,8 +103,15 @@
       if (label) L.push(R(label, { bold: true }), TAB());
       const hang = L.length ? (label && L.length > 2 ? 1134 : 567) : 0;
       const left = label ? IND[2] : IND[1];
-      B.push(Pg([...L, ...runsOf(html)], { indent: hang ? { left, hanging: hang } : { left } }));
-      if (dw && en) B.push(Pg(runsOf(en, EN), { indent: { left } }));
+      const pr = dw && en ? pasang(html, en) : null;
+      if (!pr) {
+        B.push(Pg([...L, ...runsOf(html)], { indent: hang ? { left, hanging: hang } : { left } }));
+        if (dw && en) B.push(Pg(runsOf(en, EN), { indent: { left } }));
+      } else pr.forEach(([x, y], k) => {
+        const last = k === pr.length - 1;
+        B.push(Pg([...(k ? [] : L), ...runsOf(x)], { indent: hang && !k ? { left, hanging: hang } : { left }, ...(y || !last ? { spacing: { after: 20 } } : {}) }));
+        if (y) B.push(Pg(runsOf(y, EN), { indent: { left }, ...(last ? {} : { spacing: { after: 60 } }) }));
+      });
     };
     if (q.q) line(q.q, 1, '', q.qe);
     B.push(...figBlocks(q.fig, false, 1, imgs));

@@ -157,7 +157,7 @@ const BS_T2 = [
         { t: 'Sektor dibatasi oleh dua perentas.', te: 'A sector is bounded by two chords.', a: '' }] }] },
   { id: 'T2-B03', bhg: 'B', bab: 12,
     q: 'Data menunjukkan bilangan buku yang dibaca oleh 12 orang murid dalam sebulan.<br>2, &nbsp;3, &nbsp;1, &nbsp;2, &nbsp;4, &nbsp;2, &nbsp;3, &nbsp;1, &nbsp;2, &nbsp;3, &nbsp;2, &nbsp;4',
-    qe: 'The data shows the number of books read by 12 pupils in a month.', parts: [
+    qe: 'The data shows the number of books read by 12 pupils in a month.<br>2, &nbsp;3, &nbsp;1, &nbsp;2, &nbsp;4, &nbsp;2, &nbsp;3, &nbsp;1, &nbsp;2, &nbsp;3, &nbsp;2, &nbsp;4', parts: [
     { l: '(a)', jenis: 'jadual', m: 2, aras: 'R', kon: 'Mengaplikasi', q: 'Lengkapkan jadual kekerapan di bawah.', qe: 'Complete the frequency table below.',
       jadual: { r: [['Bilangan buku', '1', '2', '3', '4'], ['Kekerapan', '?', '?', '?', '?']], re: ['Number of books', 'Frequency'] },
       items: [{ t: 'Kekerapan', a: '2, 5, 3, 2' }], sk: '2 markah: semua betul · 1 markah: dua atau tiga betul' },

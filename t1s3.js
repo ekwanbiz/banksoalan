@@ -168,7 +168,7 @@ BS_T1.push(
     { l: '(b)', m: 2, aras: 'S', kon: 'Mengaplikasi', q: '<i>BCDE</i> ialah sebuah segi empat selari dan <i>ABC</i> ialah garis lurus. Diberi ∠<i>ABE</i> = 115°. Hitung ∠<i>BED</i>.', qe: '<i>BCDE</i> is a parallelogram and <i>ABC</i> is a straight line. Given ∠<i>ABE</i> = 115°. Calculate ∠<i>BED</i>.',
       sk: '∠<i>EBC</i> = 65° <b>K1</b>; ∠<i>BED</i> = 180° − 65° = 115° <b>N1</b>' },
     { l: '(c)', m: 3, aras: 'R', kon: 'Mengaplikasi', q: 'Data menunjukkan bilangan telur yang dikutip oleh Pak Hasan setiap hari selama 30 hari.<br>3 4 2 5 3 4 4 3 2 5 4 3 4 5 3<br>2 4 4 3 5 4 3 2 4 5 3 4 4 3 5<br>Lengkapkan jadual kekerapan.',
-      qe: 'The data shows the number of eggs collected by Pak Hasan every day for 30 days.<br>Complete the frequency table.',
+      qe: 'The data shows the number of eggs collected by Pak Hasan every day for 30 days.<br>3 4 2 5 3 4 4 3 2 5 4 3 4 5 3<br>2 4 4 3 5 4 3 2 4 5 3 4 4 3 5<br>Complete the frequency table.',
       jadual: { r: [['Bilangan telur', '2', '3', '4', '5'], ['Gundalan', '?', '?', '?', '?'], ['Kekerapan', '?', '?', '?', '?']], re: ['Number of eggs', 'Tally', 'Frequency'] },
       sk: 'Kekerapan: 4, 9, 11, 6 <b>P3</b>' },
     { l: '(d)', m: 2, aras: 'S', kon: 'Mengaplikasi', q: 'Dalam sebuah kelas, bilangan murid lelaki adalah 7 orang kurang daripada bilangan murid perempuan. Jumlah murid ialah 41 orang. Hitung bilangan murid perempuan.', qe: 'In a class, the number of boys is 7 fewer than the number of girls. There are 41 pupils altogether. Calculate the number of girls.',

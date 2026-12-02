@@ -56,7 +56,11 @@ function mk(s) {
   }
   return out;
 }
-const T = (bm, en, dw) => mk(bm) + (dw && en ? `<div class="en">${mk(en)}</div>` : '');
+/* Dwibahasa: pasangkan BM dan BI baris demi baris; baris yang sama (cth. ungkapan matematik) dipapar sekali sahaja. */
+const pasang = (bm, en) => { const a = String(bm || '').split(/<br\s*\/?>/i), b = String(en || '').split(/<br\s*\/?>/i);
+  return a.length === b.length ? a.map((x, i) => [x, b[i].trim() === x.trim() ? '' : b[i]]) : null; };
+const T = (bm, en, dw) => { if (!(dw && en)) return mk(bm); const p = pasang(bm, en);
+  return p ? p.map(([x, y]) => `<div>${mk(x)}</div>${y ? `<div class="en">${mk(y)}</div>` : ''}`).join('') : mk(bm) + `<div class="en">${mk(en)}</div>`; };
 
 /* ---------- simpanan kertas ---------- */
 let D;

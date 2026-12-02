@@ -265,13 +265,21 @@ function blank(bhg) {
   return { bhg: 'C', q: '', parts: ['(a)', '(b)', '(c)'].map((l, i) => ({ l, q: 'Tulis soalan.', m: [3, 3, 4][i], aras: 'RST'[i], sk: 'Skema jawapan' })) };
 }
 const ce = (path, val, cls, ph) => `<div class="${cls || 'qt'}" contenteditable="true" data-p="${path}"${ph ? ` data-ph="${ph}"` : ''}>${mk(val || '')}</div>`;
+/* Edit dwibahasa: kotak BM/BI berselang-seli ikut baris; baris sama = satu kotak (ubah BM dan BI serentak). */
+const ceDw = (dw, pq, pe, bm, en, ph) => {
+  const pr = dw && en ? pasang(bm, en) : null;
+  if (!pr) return ce(pq, bm, 'qt', ph) + cen(dw, pe, en);
+  return `<div class="dwg" data-pq="${pq}" data-pe="${pe}">${pr.map(([x, y]) => y
+    ? `<div class="qt" contenteditable="true" data-l="b">${mk(x)}</div><div class="qt en" contenteditable="true" data-l="e">${mk(y)}</div>`
+    : `<div class="qt sm1" contenteditable="true" data-l="s" title="Baris ini sama dalam BM dan BI">${mk(x)}</div>`).join('')}</div>`;
+};
 const cen = (dw, path, val) => dw ? ce(path, val, 'qt en', 'Terjemahan BI (boleh kosong)') : '';
 const selA = (path, v) => `<select data-p="${path}" aria-label="Aras">${['R', 'S', 'T'].map(a => `<option value="${a}"${v === a ? ' selected' : ''}>${ARAS[a][0]}</option>`).join('')}</select>`;
 function eiHTML(row, n, dw) {
   const { e, i: idx, q } = row, own = !!e.custom;
   let h = `<div class="ei" data-i="${idx}"><div class="eh"><span class="n">${n}</span>${own ? `<span class="own">SOALAN SENDIRI · ${BHG[q.bhg][1].toUpperCase()}</span>` : `<span class="tg" style="margin:0">${tags(q).replace(/^<div class="tg">|<\/div>$/g, '')}</span>`}
     <span class="sp"><button class="ck sm" data-mv="${idx},-1" aria-label="Naik">↑</button><button class="ck sm" data-mv="${idx},1" aria-label="Turun">↓</button><button class="ck sm" data-rm="${idx}" aria-label="Buang">×</button></span></div>`;
-  h += ce('q', q.q, 'qt', q.bhg === 'A' ? 'Soalan' : 'Maklumat soalan (boleh kosong)') + cen(dw, 'qe', q.qe) + figH(q.fig);
+  h += ceDw(dw, 'q', 'qe', q.q, q.qe, q.bhg === 'A' ? 'Soalan' : 'Maklumat soalan (boleh kosong)') + figH(q.fig);
   if (q.bhg === 'A') {
     h += `<div class="opE qt">${q.pil.map((o, i) => `<div><b>${'ABCD'[i]}</b><span>${ce('pil.' + i, o, 'qt')}${cen(dw, 'pe.' + i, (q.pe || [])[i])}</span></div>`).join('')}</div>
       <div class="sk">Jawapan: <select data-p="jaw" aria-label="Jawapan">${'ABCD'.split('').map(x => `<option${q.jaw === x ? ' selected' : ''}>${x}</option>`).join('')}</select>${own ? ' &nbsp; Aras: ' + selA('aras', q.aras) : ''}</div>`;
@@ -281,7 +289,7 @@ function eiHTML(row, n, dw) {
     h += `<div class="pe"><div class="peh">${ce(P0 + 'l', pt.l, 'pl', '(a)')}
       ${q.bhg === 'B' ? (own ? `<select data-p="${P0}jenis" aria-label="Bentuk">${Object.keys(JENIS).filter(j => j !== 'jadual').map(j => `<option value="${j}"${pt.jenis === j ? ' selected' : ''}>${JENIS[j]}</option>`).join('')}</select>` : `<span class="jn">${JENIS[pt.jenis] || ''}</span>`) : ''}
       <span class="sp">${q.parts.length > 1 ? `<button class="ck sm rp" data-rmp="${idx},${k}" aria-label="Buang bahagian ${esc(pt.l)}" title="Buang bahagian ini daripada kertas">×</button>` : ''}${own ? selA(P0 + 'aras', pt.aras) : `<b class="a${pt.aras}">${ARAS[pt.aras] ? ARAS[pt.aras][0] : ''}</b>`}<input type="number" min="0" max="20" value="${+pt.m || 0}" data-p="${P0}m" aria-label="Markah"> m</span></div>
-      ${ce(P0 + 'q', pt.q, 'qt', 'Soalan / arahan')}${cen(dw, P0 + 'qe', pt.qe)}${figH(pt.fig, pt.big)}${tbl(pt.jadual, dw)}`;
+      ${ceDw(dw, P0 + 'q', P0 + 'qe', pt.q, pt.qe, 'Soalan / arahan')}${figH(pt.fig, pt.big)}${tbl(pt.jadual, dw)}`;
     if (q.bhg === 'B') {
       h += `<div class="itE qt${pt.jenis === 'pad' ? ' pd' : ''}">${(pt.items || []).map((x, j) => `<span class="n">${j + 1}</span><div>${ce(P0 + 'items.' + j + '.t', x.t, 'qt')}${cen(dw, P0 + 'items.' + j + '.te', x.te)}</div>
         ${pt.jenis === 'pad' ? `<div>${ce(P0 + 'kanan.' + j, (pt.kanan || [])[j], 'qt', 'Kanan')}${cen(dw, P0 + 'kanane.' + j, (pt.kanane || [])[j])}</div>` : ''}
@@ -488,6 +496,12 @@ function bindEdit() {
         save(); if (isIn) render(true);
       };
     });
+    box.querySelectorAll('.dwg').forEach(g => g.querySelectorAll('[data-l]').forEach(f => f.onblur = () => {
+      const bm = [], en = [];
+      g.querySelectorAll('[data-l]').forEach(x => { const v = plain(x), l = x.dataset.l; if (l !== 'e') bm.push(v); if (l !== 'b') en.push(v); });
+      const put = (path, v) => { if (e.custom) setPath(e.custom, path, v); else { e.ed = e.ed || {}; e.ed[path] = v; } };
+      put(g.dataset.pq, bm.join('<br>')); put(g.dataset.pe, en.join('<br>')); save();
+    }));
   });
   app.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => {
     const [i, d] = b.dataset.mv.split(',').map(Number), kuiz = stOf(p) === 'kuiz', bh = resolve(p.items[i]).bhg;

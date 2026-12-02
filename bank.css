@@ -303,3 +303,4 @@ a{color:var(--brandM)}
 .g3 .kp .ks{flex:1 1 auto;min-height:90px;overflow-y:auto;overscroll-behavior:contain}
 .g3 .kp .ks>b{position:sticky;top:0;background:var(--card);padding-bottom:4px}
 @media(max-width:1100px){.g3 .kp{max-height:none}.g3 .kp .ks{overflow:visible}}
+.cq .mk{text-align:right;white-space:nowrap}

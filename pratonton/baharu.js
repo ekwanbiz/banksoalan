@@ -55,7 +55,7 @@ head = function () {
     <button class="ck sm" id="keluar">Keluar</button></header>`;
 };
 function kaki() {
-  return `<footer class="kk"><span>© 2026 Bank Soalan · Hak cipta terpelihara</span><span>Cikgu Ikhwan</span><b>Percuma untuk guru · Dilarang dijual</b></footer>`;
+  return `<footer class="kk"><span>© 2026 Bank Soalan · Hak cipta terpelihara</span><span>Cikgu Ikhwan</span></footer>`;
 }
 function bindHead() {
   const m = document.getElementById('mode'); if (m) m.onclick = togMode;
@@ -96,7 +96,7 @@ viewUtama = function () {
         <li style="--c:#F0553A"><b>LANGKAH 4</b><span>Tekan <i>Susun, edit &amp; cetak</i>. Cetak, dan muat turun Word sebagai simpanan.</span></li></ol></section>
     <footer class="milik"><div class="mk"><a class="tgk" href="https://t.me/cgikhwann" target="_blank" rel="noopener" aria-label="Komuniti Telegram Cg. Ikhwan">${TGL}</a>
       <div><b class="mn">Bank <span>Soalan</span></b><span class="mp">Cikgu Ikhwan</span><a class="tgt" href="https://t.me/cgikhwann" target="_blank" rel="noopener">Sertai komuniti di Telegram →</a></div></div>
-      <p class="mc">© 2026 Bank Soalan · <span>Hak cipta terpelihara</span></p><p class="mc mj">Percuma untuk guru · Dilarang dijual</p></footer>
+      <p class="mc">© 2026 Bank Soalan · <span>Hak cipta terpelihara</span></p></footer>
     <p class="kk2"><button class="ck sm" id="keluar">Keluar</button></p>
   </main>`;
 };

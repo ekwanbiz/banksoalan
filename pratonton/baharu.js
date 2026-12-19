@@ -49,7 +49,7 @@ function keluar() { try { localStorage.removeItem(MASUK_KEY); } catch (e) {} loc
 
 /* ---------- kepala & kaki ---------- */
 head = function () {
-  return `<header class="top"><a class="brand" href="#/">${LOGO(40)}<b>Bank <span>Soalan</span></b></a>
+  return `<header class="top"><a class="brand" href="#/">${LOGO(64)}<b>Bank <span>Soalan</span></b></a>
     <span class="sp"></span>
     <button class="ck sq" id="mode" aria-label="${isLight() ? 'Tukar ke mod gelap' : 'Tukar ke mod cerah'}">${isLight() ? '☾' : '☀'}</button>
     <button class="ck sm" id="keluar">Keluar</button></header>`;

@@ -228,10 +228,10 @@
     const rows = [new D.TableRow({ children: [c(hd('Untuk Kegunaan Pemeriksa', 'For Examiner’s Use'), { columnSpan: 4 })] }),
       new D.TableRow({ children: [c(hd('Bahagian', 'Section')), c(hd('Soalan', 'Question')), c(hd('Markah Penuh', 'Full Marks')), c(hd('Markah Diperoleh', 'Marks Obtained'))] })];
     let tot = 0;
-    secs.forEach(({ b: s, rows: r }) => {
-      const ms = r.map(x => marksOf(x.q)), sum = ms.reduce((a, x) => a + x, 0); tot += sum;
+    secs.forEach(({ b: s, lb, pilih1, rows: r }) => {
+      const ms = r.map(x => marksOf(x.q)), sum = ms.reduce((a, x) => a + x, 0); tot += pilih1 ? Math.max(...ms) : sum;
       if (!s || s === 'A') rows.push(new D.TableRow({ children: [c([R(s || '')]), c([R('1 – ' + r.length)]), c([R(String(sum))]), c([])] }));
-      else ms.forEach((m, i) => rows.push(new D.TableRow({ children: [...(i === 0 ? [c([R(s)], { rowSpan: ms.length })] : []), c([R(String(i + 1))]), c([R(String(m))]), c([])] })));
+      else ms.forEach((m, i) => rows.push(new D.TableRow({ children: [...(i === 0 ? [c([R(lb || s)], { rowSpan: ms.length })] : []), c([R(String(i + 1))]), c([R(String(m))]), c([])] })));
     });
     rows.push(new D.TableRow({ children: [c(hd('Jumlah', 'Total'), { columnSpan: 2 }), c(b(String(tot))), c([])] }));
     return new D.Table({ alignment: D.AlignmentType.RIGHT, borders: BX, columnWidths: W, width: { size: 4300, type: D.WidthType.DXA }, rows });
@@ -265,10 +265,11 @@
     NOTA = null;
     const ch = cover(p, secs, withSk, await logoImg(kepala(p).logo));
     let first = true;
-    secs.forEach(({ b, rows }) => {
-      if (b) ch.push(Pg([...(dw ? [R('Bahagian ' + b + ' / ', { bold: true, size: 24 }), R('Section ' + b, { bold: true, italics: true, size: 24 })] : [R('Bahagian ' + b, { bold: true, size: 24 })]),
-        R(`   [${rows.reduce((a, x) => a + marksOf(x.q), 0)} ${dw ? 'markah / marks' : 'markah'}]`, { size: 20 })],
-        { pageBreakBefore: st === 'ABC' && !first && !withSk, keepNext: true, border: { bottom: { style: D.BorderStyle.SINGLE, size: 8, color: '000000', space: 2 } }, spacing: { before: 200, after: 160 } }));
+    secs.forEach(({ b, lb, pilih1, rows }) => {
+      const L = lb || b, ms = rows.map(x => marksOf(x.q)), sm = pilih1 ? Math.max(...ms) : ms.reduce((a, x) => a + x, 0);
+      if (b) ch.push(Pg([...(dw ? [R('Bahagian ' + L + ' / ', { bold: true, size: 24 }), R('Section ' + L, { bold: true, italics: true, size: 24 })] : [R('Bahagian ' + L, { bold: true, size: 24 })]),
+        R(`   [${sm} ${dw ? 'markah / marks' : 'markah'}]`, { size: 20 })],
+        { pageBreakBefore: (st === 'ABC' || st === 'K2') && !first && !withSk, keepNext: true, border: { bottom: { style: D.BorderStyle.SINGLE, size: 8, color: '000000', space: 2 } }, spacing: { before: 200, after: 160 } }));
       first = false;
       if (withSk && b === 'A') {
         const n = 5, rs = [];
@@ -276,7 +277,8 @@
         ch.push(new D.Table({ borders: NB, columnWidths: Array(n).fill(CW / n), rows: rs }), Pg([]));
         return;
       }
-      rows.forEach((x, i) => ch.push(...(withSk ? skBlocks(x.q, i + 1) : qBlocks(x.q, i + 1, dw, imgs))));
+      if (pilih1 && !withSk) ch.push(Pg([R(dw ? 'Jawab mana-mana satu soalan daripada bahagian ini. / ' : 'Jawab mana-mana satu soalan daripada bahagian ini.', { italics: true, size: 20 }), ...(dw ? [R('Answer any one question from this section.', { italics: true, size: 20, color: '404040' })] : [])], { spacing: { after: 120 } }));
+      rows.forEach((x, i) => { const n = st === 'K2' ? noK2(secs, b, i) : i + 1; ch.push(...(withSk ? skBlocks(x.q, n) : qBlocks(x.q, n, dw, imgs))); });
     });
     if (!withSk && onOf(p, 'tamat')) ch.push(Pg([R('KERTAS SOALAN TAMAT', { bold: true }), ...(dw ? [new D.TextRun({ break: 1 }), R('END OF QUESTION PAPER', { bold: true, italics: true })] : [])], { alignment: D.AlignmentType.CENTER, spacing: { before: 360 } }));
     const doc = new D.Document({

@@ -13,7 +13,7 @@ const kiraKecil = t => (DATA[t] || []).reduce((n, q) => n + (q.bhg !== 'A' && q.
 const nombor = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
 
 /* ---------- login: satu akaun dikongsi ---------- */
-const MASUK_KEY = 'bs-pratonton-masuk';
+const MASUK_KEY = 'banksoalan-masuk';
 const MASUK_HASH = '26d0bcd33f112cef3f8eb8be0c797b917bf4699bc982f7c2bee41f0933c25212';
 const sudahMasuk = () => { try { return localStorage.getItem(MASUK_KEY) === MASUK_HASH; } catch (e) { return false; } };
 async function sha(s) {
@@ -63,7 +63,7 @@ function bindHead() {
 }
 const _bind = bind;
 bind = function (ed) { bindHead(); return _bind(ed); };
-togMode = () => { const l = !isLight(); document.documentElement.classList.toggle('light', l); try { localStorage.setItem('bs-pratonton-mode', l ? 'cerah' : 'gelap'); } catch (e) {} render(true); };
+togMode = () => { const l = !isLight(); document.documentElement.classList.toggle('light', l); try { localStorage.setItem('banksoalan-mode', l ? 'cerah' : 'gelap'); } catch (e) {} render(true); };
 
 /* ---------- tab tingkatan T1–T5 ---------- */
 function tabsT() {

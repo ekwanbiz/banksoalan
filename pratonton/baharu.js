@@ -78,7 +78,7 @@ function viewSoon(t) {
 
 /* ---------- halaman utama ---------- */
 viewUtama = function () {
-  const kad = [1, 2, 3, 4, 5].map(t => `<a class="tk on" href="#/t/${t}" style="--tc:${TWARNA[t]}"><b>${t}</b><span><b>Tingkatan ${t}</b><small>${nombor(kiraKecil(t))} soalan · format ${SPM(t) ? 'SPM' : 'UASA'}</small></span><i aria-hidden="true">→</i></a>`).join('');
+  const kad = [1, 2, 3, 4, 5].map(t => `<a class="tk on" href="#/t/${t}" style="--tc:${TWARNA[t]}"><b>${t}</b><span><b>Tingkatan ${t}</b><small>${kiraKecil(t) ? nombor(kiraKecil(t)) + ' soalan' : 'Belum ada soalan'} · format ${SPM(t) ? 'SPM' : 'UASA'}</small></span><i aria-hidden="true">→</i></a>`).join('');
   const jum = [1, 2, 3, 4, 5].reduce((a, t) => a + kiraKecil(t), 0);
   return `<main class="wrap lp2">
     <section class="hero">

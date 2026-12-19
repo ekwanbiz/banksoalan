@@ -11,20 +11,29 @@ const KEY = 'banksoalan-pratonton';
 const BAB = {
   1: ['Nombor Nyata', 'Faktor dan Gandaan', 'Nisbah, Kadar dan Kadaran', 'Ungkapan Algebra', 'Persamaan Linear', 'Garis dan Sudut', 'Segi Tiga', 'Pengendalian Data'],
   2: ['Pola dan Jujukan', 'Pemfaktoran dan Pecahan Algebra', 'Rumus Algebra', 'Poligon', 'Bulatan', 'Bentuk Geometri Tiga Dimensi', 'Koordinat', 'Graf Fungsi', 'Laju dan Pecutan', 'Kecerunan Garis Lurus', 'Transformasi Isometri', 'Sukatan Kecenderungan Memusat', 'Kebarangkalian Mudah'],
+  4: ['Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah', 'Asas Nombor', 'Penaakulan Logik', 'Operasi Set', 'Rangkaian dalam Teori Graf', 'Ketaksamaan Linear dalam Dua Pemboleh Ubah', 'Graf Gerakan', 'Sukatan Serakan Data Tak Terkumpul', 'Kebarangkalian Peristiwa Bergabung', 'Matematik Pengguna: Pengurusan Kewangan'],
+  5: ['Ubahan', 'Matriks', 'Matematik Pengguna: Insurans', 'Matematik Pengguna: Percukaian', 'Kekongruenan, Pembesaran dan Gabungan Transformasi', 'Nisbah dan Graf Fungsi Trigonometri', 'Sukatan Serakan Data Terkumpul', 'Pemodelan Matematik'],
   3: ['Indeks', 'Bentuk Piawai', 'Matematik Pengguna: Simpanan dan Pelaburan, Kredit dan Hutang', 'Lukisan Berskala', 'Nisbah Trigonometri', 'Sudut dan Tangen bagi Bulatan', 'Pelan dan Dongakan', 'Lokus dalam Dua Dimensi', 'Garis Lurus']
 };
-const DATA = { 1: typeof BS_T1 !== 'undefined' ? BS_T1 : [], 2: typeof BS_T2 !== 'undefined' ? BS_T2 : [], 3: typeof BS_T3 !== 'undefined' ? BS_T3 : [] };
-const BYID = {}; [1, 2, 3].forEach(t => DATA[t].forEach(q => { q.t = t; BYID[q.id] = q; }));
+const DATA = { 1: typeof BS_T1 !== 'undefined' ? BS_T1 : [], 2: typeof BS_T2 !== 'undefined' ? BS_T2 : [], 3: typeof BS_T3 !== 'undefined' ? BS_T3 : [], 4: typeof BS_T4 !== 'undefined' ? BS_T4 : [], 5: typeof BS_T5 !== 'undefined' ? BS_T5 : [] };
+const BYID = {}; [1, 2, 3, 4, 5].forEach(t => DATA[t].forEach(q => { q.t = t; BYID[q.id] = q; }));
 const FIG = Object.assign({}, typeof BS_FIG !== 'undefined' ? BS_FIG : {});
-const BHG = { A: ['A', 'Objektif', 'var(--A)'], B: ['B', 'Pelbagai bentuk', 'var(--B)'], C: ['C', 'Subjektif', 'var(--C)'] };
+const BHG = { A: ['A', 'Objektif', 'var(--A)'], B: ['B', 'Pelbagai bentuk', 'var(--B)'], C: ['C', 'Subjektif', 'var(--C)'],
+  // SPM Kertas 2 (T4–T5): kod X/Y/Z dicetak sebagai Bahagian A/B/C
+  X: ['A', 'Struktur', 'var(--A)', 'K2 · A'], Y: ['B', 'Struktur', 'var(--B)', 'K2 · B'], Z: ['C', 'Struktur, pilih satu', 'var(--C)', 'K2 · C'] };
+const SPM = t => t > 3;
+const bhgLbl = (k, t) => SPM(t) ? (k === 'A' ? 'K1' : BHG[k][3]) : k;
 const ARAS = { R: ['Rendah', 'var(--R)'], S: ['Sederhana', 'var(--S)'], T: ['Tinggi', 'var(--T)'] };
 const JENIS = { bp: 'Benar/Palsu', tanda: 'Tandakan', bulat: 'Bulatkan', garis: 'Gariskan', isi: 'Isi tempat kosong', pad: 'Padanan', label: 'Label', jadual: 'Lengkapkan jadual' };
-const STR = { ABC: 'Bahagian A, B, C', A: 'Bahagian A sahaja', kuiz: 'Tanpa bahagian (Kuiz)' };
+const STR = { ABC: 'Bahagian A, B, C', A: 'Bahagian A sahaja', kuiz: 'Tanpa bahagian (Kuiz)', K1: 'SPM Kertas 1', K2: 'SPM Kertas 2' };
+const STRT = t => SPM(t) ? ['K1', 'K2'] : ['ABC', 'A', 'kuiz'];
 const ON = { logo: 'Logo', kotak: 'Mata pelajaran & masa', nama: 'Nama & kelas', kp: 'No. Kad Pengenalan', jangan: '“Jangan buka…”', arahan: 'Arahan', pem: 'Jadual pemeriksa', nota: 'Nota halaman', nomsurat: 'Nombor muka surat', kulit: 'Kulit satu halaman', tamat: '“Kertas soalan tamat”' };
 const DEFON = {
   ABC: { logo: 1, kotak: 1, kp: 1, jangan: 1, nama: 1, arahan: 1, pem: 1, nota: 1, nomsurat: 1, kulit: 1, tamat: 1 },
   A: { logo: 1, kotak: 1, kp: 0, jangan: 0, nama: 1, arahan: 1, pem: 1, nota: 0, nomsurat: 1, kulit: 0, tamat: 1 },
-  kuiz: { logo: 1, kotak: 1, kp: 0, jangan: 0, nama: 1, arahan: 1, pem: 0, nota: 0, kulit: 0, tamat: 0 }
+  kuiz: { logo: 1, kotak: 1, kp: 0, jangan: 0, nama: 1, arahan: 1, pem: 0, nota: 0, kulit: 0, tamat: 0 },
+  K1: { logo: 1, kotak: 1, kp: 1, jangan: 1, nama: 1, arahan: 1, pem: 0, nota: 1, nomsurat: 1, kulit: 1, tamat: 1 },
+  K2: { logo: 1, kotak: 1, kp: 1, jangan: 1, nama: 1, arahan: 1, pem: 1, nota: 1, nomsurat: 1, kulit: 1, tamat: 1 }
 };
 const ROM = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -162,7 +171,7 @@ function skema(q) {
 function tags(q) {
   const b = BHG[q.bhg], ar = arasSet(q), bs = babsOf(q), t = q.t || ST.t;
   const jn = q.bhg === 'B' && q.parts ? [...new Set(q.parts.map(p => JENIS[p.jenis] || ''))].join(' + ') : b[1];
-  return `<div class="tg"><span class="b${q.bhg}">${b[0]} · ${jn}</span>
+  return `<div class="tg"><span class="b${q.bhg}">${bhgLbl(q.bhg, t)} · ${jn}</span>
     ${bs.length ? `<span>Bab ${bs.join(', ')}${bs.length === 1 ? ' ' + esc(BAB[t][bs[0] - 1] || '') : ''}</span>` : ''}
     <span>${ar.map(a => `<b class="a${a}">${ARAS[a][0]}</b>`).join(' → ')}</span>${q.kbat ? '<span>KBAT</span>' : ''}<span>${marksOf(q)} markah</span></div>`;
 }
@@ -181,8 +190,11 @@ function filtered() {
     && (!a.length || arasSet(q).some(x => a.includes(x))));
 }
 function paperStats(p) {
-  const s = { A: 0, B: 0, C: 0, m: 0, R: 0, S: 0, T: 0 };
-  printable(p).forEach(({ q }) => { s[q.bhg]++; s.m += marksOf(q); const a = arasMarks(q); s.R += a.R; s.S += a.S; s.T += a.T; });
+  const s = { A: 0, B: 0, C: 0, X: 0, Y: 0, Z: 0, m: 0, R: 0, S: 0, T: 0 };
+  // SPM K2 Bahagian C: calon jawab satu sahaja → markah = soalan C terbesar, aras = purata soalan C
+  const rows = printable(p), zs = stOf(p) === 'K2' ? rows.filter(r => r.q.bhg === 'Z') : [];
+  rows.forEach(({ q }) => { s[q.bhg]++; if (zs.length && q.bhg === 'Z') return; s.m += marksOf(q); const a = arasMarks(q); s.R += a.R; s.S += a.S; s.T += a.T; });
+  if (zs.length) { s.m += Math.max(...zs.map(r => marksOf(r.q))); zs.forEach(({ q }) => { const a = arasMarks(q); s.R += a.R / zs.length; s.S += a.S / zs.length; s.T += a.T / zs.length; }); }
   return s;
 }
 const SAS = { R: 50, S: 30, T: 20 };
@@ -192,20 +204,20 @@ function viewKP() {
     <select id="kSel" aria-label="Pilih kertas">${D.papers.map(x => `<option value="${x.id}"${x.id === D.cur ? ' selected' : ''}>${esc(x.nama)}</option>`).join('')}</select>
     <div class="row"><button class="ck sm" id="kNew">+ Kertas baharu</button><button class="ck sm" id="kRen" aria-label="Namakan semula">✎</button><button class="ck sm" id="kDel" aria-label="Padam kertas">🗑</button></div>
     <div class="sec"><span>Struktur</span><b class="sm">${STR[stOf(p)]}</b></div>
-    ${stOf(p) === 'kuiz' ? `<div class="sec"><span>Soalan</span><b>${s.A + s.B + s.C}</b></div>` : (stOf(p) === 'A' ? ['A'] : ['A', 'B', 'C']).map(k => `<div class="sec"><span>${k} · ${BHG[k][1]}</span><b>${s[k]}</b></div>`).join('')}
+    ${stOf(p) === 'kuiz' || stOf(p) === 'K1' ? `<div class="sec"><span>Soalan</span><b>${s.A + s.B + s.C}</b></div>` : (stOf(p) === 'A' ? ['A'] : stOf(p) === 'K2' ? ['X', 'Y', 'Z'] : ['A', 'B', 'C']).map(k => `<div class="sec"><span>${BHG[k][0]} · ${BHG[k][1]}</span><b>${s[k]}</b></div>`).join('')}
     <div class="sec"><span>Jumlah markah</span><b>${s.m}</b></div>
     <p class="hint" style="margin-top:10px">Aras ikut markah (sasaran 5 : 3 : 2)</p>
     <div class="bar">${['R', 'S', 'T'].map(k => `<i style="width:${pc(k)}%;background:${ARAS[k][1]}"></i>`).join('')}</div>
     ${['R', 'S', 'T'].map(k => { const d = pc(k) - SAS[k], ok = Math.abs(d) <= 5;
       return `<div class="ar"><i style="background:${ARAS[k][1]}"></i><span>${ARAS[k][0]} (${SAS[k]}%)</span><b>${pc(k)}%</b><em class="${ok ? 'ok' : 'no'}">${!s.m ? '' : ok ? '✓ OK' : d > 0 ? 'lebih' : 'kurang'}</em></div>`; }).join('')}
     <div class="ks"><b>Soalan dalam kertas</b>${p.items.length ? p.items.map((e, i) => { const q = resolve(e); if (!q) return '';
-      const bs = babsOf(q); return `<div class="ki"><span class="b">${q.bhg}</span><span class="t">${bs.length ? 'Bab ' + bs.join(', ') + (bs.length === 1 ? ' · ' + esc(BAB[q.t || ST.t][bs[0] - 1] || '') : '') : 'Soalan sendiri'}</span><span class="m">${marksOf(q)}m</span><button data-rmi="${i}" aria-label="Buang soalan dari kertas">✕</button></div>`; }).join('') : '<p class="hint">Belum ada soalan. Tekan “+ Tambah” pada soalan.</p>'}</div>
+      const bs = babsOf(q); return `<div class="ki"><span class="b">${BHG[q.bhg][0]}</span><span class="t">${bs.length ? 'Bab ' + bs.join(', ') + (bs.length === 1 ? ' · ' + esc(BAB[q.t || ST.t][bs[0] - 1] || '') : '') : 'Soalan sendiri'}</span><span class="m">${marksOf(q)}m</span><button data-rmi="${i}" aria-label="Buang soalan dari kertas">✕</button></div>`; }).join('') : '<p class="hint">Belum ada soalan. Tekan “+ Tambah” pada soalan.</p>'}</div>
     <p class="hint awk">⚠ Disimpan dalam pelayar komputer ini sahaja. Muat turun Word sebagai simpanan. <a href="#" id="kAm">Amaran &amp; simpanan</a></p></aside>`;
 }
 function viewBank() {
   const list = filtered(), babs = BAB[ST.t];
   const cp = (k, v, l) => `<button class="fx" data-rm="${k}:${v}" aria-label="Buang penapis ${esc(l)}">${esc(l)} ✕</button>`;
-  const chips = pilih(ST.bhg).map(k => cp('bhg', k, 'Bahagian ' + k)).concat(pilih(ST.aras).map(k => cp('aras', k, ARAS[k][0])),
+  const chips = pilih(ST.bhg).map(k => cp('bhg', k, SPM(ST.t) ? bhgLbl(k, ST.t) : 'Bahagian ' + k)).concat(pilih(ST.aras).map(k => cp('aras', k, ARAS[k][0])),
     ST.bab.map(n => cp('bab', n, 'Bab ' + n))).join('');
   const cards = list.map(q => `<article class="q${inPaper(q.id) ? ' on' : ''}" data-id="${q.id}">${tags(q)}${body(q, { dw: ST.dw })}
       <div class="an${ST.open[q.id] ? ' on' : ''}">${skema(q)}${why(q) ? `<span class="why">Aras: ${esc(why(q))}</span>` : ''}</div>
@@ -214,7 +226,7 @@ function viewBank() {
     <div class="g3"><aside class="fp" aria-label="Penapis">
       <div class="fh"><h2>Penapis</h2><button id="fClr">Kosongkan semua</button></div>
       <div class="fk">BAHAGIAN</div>
-      <div class="fb">${['A', 'B', 'C'].map(k => `<button class="chip" data-bhg="${k}" aria-pressed="${!!ST.bhg[k]}" style="--c:${BHG[k][2]}" title="${BHG[k][1]}">${k}</button>`).join('')}</div>
+      <div class="fb">${(SPM(ST.t) ? ['A', 'X', 'Y', 'Z'] : ['A', 'B', 'C']).map(k => `<button class="chip" data-bhg="${k}" aria-pressed="${!!ST.bhg[k]}" style="--c:${BHG[k][2]}" title="${BHG[k][1]}">${bhgLbl(k, ST.t)}</button>`).join('')}</div>
       <div class="fk">ARAS</div>
       <div class="fb">${['R', 'S', 'T'].map(k => `<button class="chip" data-aras="${k}" aria-pressed="${!!ST.aras[k]}" style="--c:${ARAS[k][1]}">${ARAS[k][0]}</button>`).join('')}</div>
       <div class="fk">BAB</div>
@@ -228,15 +240,26 @@ function viewBank() {
 /* ---------- susunan kertas ---------- */
 function printable(p) {
   const st = stOf(p), all = p.items.map((e, i) => ({ e, i, q: resolve(e) })).filter(x => x.q);
-  return st === 'A' ? all.filter(x => x.q.bhg === 'A') : all;
+  return st === 'A' || st === 'K1' ? all.filter(x => x.q.bhg === 'A') : st === 'K2' ? all.filter(x => 'XYZ'.includes(x.q.bhg)) : all.filter(x => !'XYZ'.includes(x.q.bhg));
 }
 function sections(p) {
   const st = stOf(p), all = printable(p);
-  if (st === 'kuiz') return [{ b: null, rows: all }];
-  return (st === 'A' ? ['A'] : ['A', 'B', 'C']).map(b => ({ b, rows: all.filter(x => x.q.bhg === b) }));
+  if (st === 'kuiz' || st === 'K1') return [{ b: null, rows: all }];
+  if (st === 'K2') return ['X', 'Y', 'Z'].map(b => ({ b, lb: BHG[b][0], pilih1: b === 'Z', rows: all.filter(x => x.q.bhg === b) }));
+  return (st === 'A' ? ['A'] : ['A', 'B', 'C']).map(b => ({ b, lb: b, rows: all.filter(x => x.q.bhg === b) }));
 }
 function defAr(st) {
   const L = [];
+  if (st === 'K1') return [['Jawab semua soalan.', 'Answer all questions.'],
+    ['Setiap soalan diikuti oleh empat pilihan jawapan, iaitu A, B, C dan D. Bagi setiap soalan, pilih satu jawapan sahaja.', 'Each question is followed by four alternative answers, A, B, C and D. For each question, choose one answer only.'],
+    ['Rajah yang mengiringi soalan tidak dilukis mengikut skala kecuali dinyatakan.', 'The diagrams in the questions provided are not drawn to scale unless stated.'],
+    ['Penggunaan kalkulator saintifik yang tidak boleh diprogram dibenarkan.', 'The usage of a non-programmable scientific calculator is permitted.']];
+  if (st === 'K2') return [['Kertas soalan ini mengandungi tiga bahagian: Bahagian A, Bahagian B dan Bahagian C.', 'This question paper consists of three sections: Section A, Section B and Section C.'],
+    ['Jawab semua soalan dalam Bahagian A dan Bahagian B.', 'Answer all questions in Section A and Section B.'],
+    ['Jawab mana-mana satu soalan daripada Bahagian C.', 'Answer any one question from Section C.'],
+    ['Tulis jawapan anda dalam ruang yang disediakan dalam kertas soalan ini.', 'Write your answers in the spaces provided in this question paper.'],
+    ['Tunjukkan langkah-langkah penting dalam kerja mengira anda.', 'Show the important steps in your working.'],
+    ['Penggunaan kalkulator saintifik yang tidak boleh diprogram dibenarkan.', 'The usage of a non-programmable scientific calculator is permitted.']];
   if (st === 'ABC') L.push(['Kertas soalan ini mengandungi tiga bahagian: Bahagian A, Bahagian B dan Bahagian C.', 'This question paper consists of three sections: Section A, Section B and Section C.']);
   L.push(['Jawab semua soalan.', 'Answer all questions.']);
   if (st === 'ABC') L.push(['Bagi Bahagian A, bulatkan satu jawapan sahaja bagi setiap soalan.', 'For Section A, circle one answer only for each question.']);
@@ -249,8 +272,8 @@ function defAr(st) {
 function kepala(p) {
   const k = p.kepala || {}, st = stOf(p), t = tingOf(p), dw = !!p.dw, d = (x, v) => k[x] != null ? k[x] : v;
   return {
-    tajuk: d('tajuk', ''), sekolah: d('sekolah', ''), alamat: d('alamat', ''), mp: d('mp', 'MATEMATIK'), kod: d('kod', ''),
-    ting: d('ting', dw ? `TINGKATAN ${t} / FORM ${t}` : `TINGKATAN ${t}`), masa: d('masa', st === 'ABC' ? (dw ? '2 jam / 2 hours' : '2 jam') : ''),
+    tajuk: d('tajuk', ''), sekolah: d('sekolah', ''), alamat: d('alamat', ''), mp: d('mp', 'MATEMATIK'), kod: d('kod', st === 'K1' ? '1449/1' : st === 'K2' ? '1449/2' : ''),
+    ting: d('ting', dw ? `TINGKATAN ${t} / FORM ${t}` : `TINGKATAN ${t}`), masa: d('masa', st === 'ABC' ? (dw ? '2 jam / 2 hours' : '2 jam') : st === 'K1' ? (dw ? '1 jam 30 minit / 1 hour 30 minutes' : '1 jam 30 minit') : st === 'K2' ? (dw ? '2 jam 30 minit / 2 hours 30 minutes' : '2 jam 30 minit') : ''),
     tarikh: d('tarikh', ''), logo: k.logo || '', nota: d('nota', 'Kertas soalan ini mengandungi ___ halaman bercetak.'), bil: d('bil', ''),
     arahan: k.arahan != null ? String(k.arahan).split('\n').filter(x => x.trim()).map(x => [x, '']) : defAr(st)
   };
@@ -262,7 +285,7 @@ function blank(bhg) {
   if (bhg === 'B') return { bhg: 'B', q: '', parts: [
     { l: '(a)', jenis: 'bp', q: 'Tulis Benar atau Palsu bagi setiap pernyataan.', m: 2, aras: 'R', items: [{ t: 'Pernyataan 1', a: 'Benar' }, { t: 'Pernyataan 2', a: 'Palsu' }] },
     { l: '(b)', jenis: 'isi', q: 'Isi tempat kosong.', m: 2, aras: 'S', items: [{ t: 'Soalan … = __________', a: 'Jawapan' }, { t: 'Soalan … = __________', a: 'Jawapan' }] }] };
-  return { bhg: 'C', q: '', parts: ['(a)', '(b)', '(c)'].map((l, i) => ({ l, q: 'Tulis soalan.', m: [3, 3, 4][i], aras: 'RST'[i], sk: 'Skema jawapan' })) };
+  return { bhg: bhg === 'B' ? 'C' : bhg, q: '', parts: ['(a)', '(b)', '(c)'].map((l, i) => ({ l, q: 'Tulis soalan.', m: [3, 3, 4][i], aras: 'RST'[i], sk: 'Skema jawapan' })) };
 }
 const ce = (path, val, cls, ph) => `<div class="${cls || 'qt'}" contenteditable="true" data-p="${path}"${ph ? ` data-ph="${ph}"` : ''}>${mk(val || '')}</div>`;
 /* Edit dwibahasa: kotak BM/BI berselang-seli ikut baris; baris sama = satu kotak (ubah BM dan BI serentak). */
@@ -306,19 +329,19 @@ function viewEdit() {
   const p = P(), st = stOf(p), dw = !!p.dw, K = kepala(p), k = p.kepala || {};
   const owns = bs => `<div class="addq">${bs.map(b => `<button class="ck sm" data-own="${b}">+ Soalan sendiri · ${BHG[b][1]}</button>`).join('')}</div>`;
   let qs = '';
-  if (st === 'kuiz') {
+  if (st === 'kuiz' || st === 'K1') {
     const rows = printable(p);
-    qs = `<h2>Soalan <small>${rows.length} soalan · ${rows.reduce((a, x) => a + marksOf(x.q), 0)} markah</small></h2>${rows.map((r, i) => eiHTML(r, i + 1, dw)).join('') || '<p class="hint em">Belum ada soalan.</p>'}${owns(['A', 'B', 'C'])}`;
-  } else sections(p).forEach(({ b, rows }) => {
-    qs += `<h2><span class="tg"><span class="b${b}">Bahagian ${b}</span></span>${BHG[b][1]} <small>${rows.length} soalan · ${rows.reduce((a, x) => a + marksOf(x.q), 0)} markah</small></h2>
+    qs = `<h2>Soalan <small>${rows.length} soalan · ${rows.reduce((a, x) => a + marksOf(x.q), 0)} markah</small></h2>${rows.map((r, i) => eiHTML(r, i + 1, dw)).join('') || '<p class="hint em">Belum ada soalan.</p>'}${owns(st === 'K1' ? ['A'] : ['A', 'B', 'C'])}`;
+  } else sections(p).forEach(({ b, lb, rows }) => {
+    qs += `<h2><span class="tg"><span class="b${b}">Bahagian ${lb}</span></span>${BHG[b][1]} <small>${rows.length} soalan · ${rows.reduce((a, x) => a + marksOf(x.q), 0)} markah</small></h2>
       ${rows.map((r, i) => eiHTML(r, i + 1, dw)).join('') || '<p class="hint em">Tiada soalan dalam bahagian ini.</p>'}${owns([b])}`;
   });
-  const hid = st === 'A' ? p.items.map(resolve).filter(q => q && q.bhg !== 'A').length : 0;
+  const hid = p.items.length - printable(p).length;
   const fld = (key, lab, ph, cls) => `<label${cls ? ` class="${cls}"` : ''}>${lab}<input data-h="${key}" value="${esc(K[key])}" placeholder="${ph || ''}"></label>`;
   return `<div class="ed"><div class="edtop"><a class="ck sm" href="#/t/${tingOf(P())}">← Bank soalan</a><span class="sp"><button class="ck pri" id="pSoal">🖨 Cetak kertas soalan</button><button class="ck" id="pSkema">🖨 Cetak skema</button><button class="ck" id="wSoal" title="Muat turun kertas soalan sebagai Word (.docx)">⬇ Word soalan</button><button class="ck" id="wSkema" title="Muat turun skema sebagai Word (.docx)">⬇ Word skema</button></span></div>
     <h1 contenteditable="true" id="eNama">${esc(p.nama)}</h1>
     <div class="awas" role="note"><b>⚠ Kertas ini disimpan dalam pelayar komputer ini sahaja.</b> Ia boleh hilang jika data pelayar dipadam, atau tiada jika cikgu buka di komputer lain. Selepas siap, tekan <b>⬇ Word soalan</b> dan <b>⬇ Word skema</b> untuk simpan salinan.</div>
-    <div class="set"><div><span class="lb">STRUKTUR</span><span class="seg">${Object.keys(STR).map(s => `<button data-st="${s}" aria-pressed="${st === s}">${STR[s]}</button>`).join('')}</span></div>
+    <div class="set"><div><span class="lb">STRUKTUR</span><span class="seg">${STRT(tingOf(p)).map(s => `<button data-st="${s}" aria-pressed="${st === s}">${STR[s]}</button>`).join('')}</span></div>
       <div><span class="lb">BAHASA</span><button class="chip" id="eDw" aria-pressed="${dw}" style="--c:var(--blue)">${dw ? '✓ ' : ''}Dwibahasa (BM + BI)</button></div></div>
     <details class="hdr"${k.buka === false ? '' : ' open'} id="eKul"><summary>Kulit kertas <small>semua boleh diubah ikut format sekolah</small></summary><div class="hg">
       ${fld('tajuk', 'TAJUK UJIAN', 'UJIAN AKHIR SESI AKADEMIK 2026', 'full')}${fld('sekolah', 'NAMA SEKOLAH', 'SMK …', 'full')}${fld('alamat', 'ALAMAT / DAERAH', '', 'full')}
@@ -328,18 +351,18 @@ function viewEdit() {
       <label class="full">ARAHAN (satu baris satu arahan)<textarea data-h="arahan" rows="5">${esc(K.arahan.map(a => a[0]).join('\n'))}</textarea>
         <span class="arx">${k.arahan != null ? '<button class="ck sm" id="eArR">↺ Arahan asal</button>' : dw ? 'Arahan asal dicetak dengan terjemahan BI.' : ''}</span></label>
       <div class="full chk"><span class="lb">PAPAR</span>${Object.keys(ON).map(o => `<label><input type="checkbox" data-on="${o}"${onOf(p, o) ? ' checked' : ''}> ${ON[o]}</label>`).join('')}</div></div></details>
-    ${hid ? `<p class="hint em">${hid} soalan B/C dalam kertas ini disembunyikan dan tidak dicetak (struktur Bahagian A sahaja).</p>` : ''}
+    ${hid ? `<p class="hint em">${hid} soalan dalam kertas ini disembunyikan dan tidak dicetak kerana tidak sepadan dengan struktur ${esc(STR[st])}.</p>` : ''}
     ${qs}</div>`;
 }
 
 /* ---------- cetak ---------- */
 function pemHTML(secs, dw) {
   let rows = '', tot = 0;
-  secs.forEach(({ b, rows: r }) => {
+  secs.forEach(({ b, lb, pilih1, rows: r }) => {
     if (!r.length) return;
-    const ms = r.map(x => marksOf(x.q)), sum = ms.reduce((a, x) => a + x, 0); tot += sum;
+    const ms = r.map(x => marksOf(x.q)), sum = ms.reduce((a, x) => a + x, 0); tot += pilih1 ? Math.max(...ms) : sum;
     if (!b || b === 'A') rows += `<tr><td>${b || ''}</td><td>1 – ${r.length}</td><td>${sum}</td><td></td></tr>`;
-    else rows += ms.map((m, i) => `<tr>${i === 0 ? `<td rowspan="${ms.length}">${b}</td>` : ''}<td>${i + 1}</td><td>${m}</td><td></td></tr>`).join('');
+    else rows += ms.map((m, i) => `<tr>${i === 0 ? `<td rowspan="${ms.length}">${lb || b}</td>` : ''}<td>${i + 1}</td><td>${m}</td><td></td></tr>`).join('');
   });
   return `<table class="pem"><tr><th colspan="4">${bi(dw, 'Untuk Kegunaan Pemeriksa', 'For Examiner’s Use')}</th></tr>
     <tr><th>${bi(dw, 'Bahagian', 'Section')}</th><th>${bi(dw, 'Soalan', 'Question')}</th><th>${bi(dw, 'Markah Penuh', 'Full Marks')}</th><th>${bi(dw, 'Markah Diperoleh', 'Marks Obtained')}</th></tr>
@@ -369,17 +392,20 @@ function coverHTML(p, secs, withSk) {
   if (on('nota') && K.nota) { const [nb, ne] = notaTxt(p); h += `<div class="cvN">${esc(nb)}${ne ? `<br><i>${esc(ne)}</i>` : ''}</div>`; }
   return h + '</div>';
 }
+// SPM Kertas 2: nombor soalan bersambung merentas bahagian (A 1–10, B 11–15, C 16–17)
+const noK2 = (secs, b, i) => { let n = 0; for (const s of secs) { if (s.b === b) return n + i + 1; n += s.rows.length; } return i + 1; };
 function printPaper(withSk) {
   const p = P(), st = stOf(p), dw = !!p.dw, secs = sections(p).filter(s => s.rows.length);
   if (!secs.length) { toast('Kertas masih kosong'); return; }
   let h = coverHTML(p, secs, withSk), first = true;
-  secs.forEach(({ b, rows }) => {
-    if (b) h += `<h3${st === 'ABC' && !first && !withSk ? ' class="nb"' : ''}>${bi(dw, 'Bahagian ' + b, 'Section ' + b)} <small>[${rows.reduce((a, x) => a + marksOf(x.q), 0)} ${bi(dw, 'markah', 'marks')}]</small></h3>`;
+  secs.forEach(({ b, lb, pilih1, rows }) => {
+    const ms = rows.map(x => marksOf(x.q)), sm = pilih1 ? Math.max(...ms) : ms.reduce((a, x) => a + x, 0);
+    if (b) h += `<h3${(st === 'ABC' || st === 'K2') && !first && !withSk ? ' class="nb"' : ''}>${bi(dw, 'Bahagian ' + (lb || b), 'Section ' + (lb || b))} <small>[${sm} ${bi(dw, 'markah', 'marks')}]</small></h3>${pilih1 && !withSk ? `<p class="p1">${bi(dw, 'Jawab mana-mana satu soalan daripada bahagian ini.', 'Answer any one question from this section.')}</p>` : ''}`;
     first = false;
     if (withSk && b === 'A') { h += `<div class="skA">${rows.map((x, i) => `<span>${i + 1}. <b>${esc(x.q.jaw)}</b></span>`).join('')}</div>`; return; }
     rows.forEach((x, i) => {
-      h += withSk ? `<div class="pq"><span class="no">${i + 1}.</span><div>${skema(x.q)}</div></div>`
-        : `<div class="pq${x.q.bhg === 'A' ? '' : ' lg'}"><span class="no">${i + 1}.</span><div>${body(x.q, { print: true, dw })}</div></div>`;
+      h += withSk ? `<div class="pq"><span class="no">${st === 'K2' ? noK2(secs, b, i) : i + 1}.</span><div>${skema(x.q)}</div></div>`
+        : `<div class="pq${x.q.bhg === 'A' ? '' : ' lg'}"><span class="no">${st === 'K2' ? noK2(secs, b, i) : i + 1}.</span><div>${body(x.q, { print: true, dw })}</div></div>`;
     });
   });
   if (!withSk && onOf(p, 'tamat')) h += `<div class="end">KERTAS SOALAN TAMAT${dw ? '<br><i>END OF QUESTION PAPER</i>' : ''}</div>`;
@@ -446,7 +472,7 @@ function bind(ed) {
   app.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
     const id = b.dataset.add, p = P(), i = p.items.findIndex(e => e.ref === id);
     if (i >= 0) p.items.splice(i, 1);
-    else { p.items.push({ ref: id }); ST.ksTop = 1e9; if (stOf(p) === 'A' && BYID[id].bhg !== 'A') toast('Ditambah, tetapi kertas ini Bahagian A sahaja: soalan ini tidak dicetak'); }
+    else { if (!p.items.length) { const bq = BYID[id]; p.st = SPM(bq.t) ? (bq.bhg === 'A' ? 'K1' : 'K2') : (STRT(1).includes(p.st) ? p.st : 'ABC'); } p.items.push({ ref: id }); ST.ksTop = 1e9; if (stOf(p) === 'A' && BYID[id].bhg !== 'A') toast('Ditambah, tetapi kertas ini Bahagian A sahaja: soalan ini tidak dicetak'); }
     save(); render(true);
   });
   document.getElementById('kAm').onclick = e => { e.preventDefault(); amaran(true); };
@@ -544,7 +570,7 @@ let wBusy = false;
 async function wordDownload(withSk) {
   if (wBusy) return; wBusy = true;
   try {
-    if (typeof window.wordBuild !== 'function') { toast('Menyediakan fail Word…'); await loadJS('../lib/docx.js'); await loadJS('../word.js'); }
+    if (typeof window.wordBuild !== 'function') { toast('Menyediakan fail Word…'); await loadJS('../lib/docx.js'); await loadJS('word.js'); }
     await window.wordBuild(withSk);
   } catch (e) { console.error(e); toast('Gagal menjana fail Word. Semak sambungan internet dan cuba lagi.'); }
   wBusy = false;

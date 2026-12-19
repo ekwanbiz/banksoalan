@@ -20,9 +20,9 @@ const BYID = {}; [1, 2, 3, 4, 5].forEach(t => DATA[t].forEach(q => { q.t = t; BY
 const FIG = Object.assign({}, typeof BS_FIG !== 'undefined' ? BS_FIG : {});
 const BHG = { A: ['A', 'Objektif', 'var(--A)'], B: ['B', 'Pelbagai bentuk', 'var(--B)'], C: ['C', 'Subjektif', 'var(--C)'],
   // SPM Kertas 2 (T4–T5): kod X/Y/Z dicetak sebagai Bahagian A/B/C
-  X: ['A', 'Struktur', 'var(--A)', 'K2 · A'], Y: ['B', 'Struktur', 'var(--B)', 'K2 · B'], Z: ['C', 'Struktur, pilih satu', 'var(--C)', 'K2 · C'] };
+  X: ['A', 'Struktur', 'var(--A)', 'Kertas 2 · Bahagian A'], Y: ['B', 'Struktur', 'var(--B)', 'Kertas 2 · Bahagian B'], Z: ['C', 'Struktur, pilih satu', 'var(--C)', 'Kertas 2 · Bahagian C'] };
 const SPM = t => t > 3;
-const bhgLbl = (k, t) => SPM(t) ? (k === 'A' ? 'K1' : BHG[k][3]) : k;
+const bhgLbl = (k, t) => SPM(t) ? (k === 'A' ? 'Kertas 1' : BHG[k][3]) : k;
 const ARAS = { R: ['Rendah', 'var(--R)'], S: ['Sederhana', 'var(--S)'], T: ['Tinggi', 'var(--T)'] };
 const JENIS = { bp: 'Benar/Palsu', tanda: 'Tandakan', bulat: 'Bulatkan', garis: 'Gariskan', isi: 'Isi tempat kosong', pad: 'Padanan', label: 'Label', jadual: 'Lengkapkan jadual' };
 const STR = { ABC: 'Bahagian A, B, C', A: 'Bahagian A sahaja', kuiz: 'Tanpa bahagian (Kuiz)', K1: 'SPM Kertas 1', K2: 'SPM Kertas 2' };
@@ -225,8 +225,12 @@ function viewBank() {
   return `<div class="tabs" role="tablist">${[1, 2, 3].map(t => `<button role="tab" data-t="${t}" aria-selected="${ST.t === t}"><b>${t}</b><small>TINGKATAN</small></button>`).join('')}<a class="ck pri tsc" href="#/kertas">Susun, edit &amp; cetak (${P().items.length})</a></div>
     <div class="g3"><aside class="fp" aria-label="Penapis">
       <div class="fh"><h2>Penapis</h2><button id="fClr">Kosongkan semua</button></div>
-      <div class="fk">BAHAGIAN</div>
-      <div class="fb">${(SPM(ST.t) ? ['A', 'X', 'Y', 'Z'] : ['A', 'B', 'C']).map(k => `<button class="chip" data-bhg="${k}" aria-pressed="${!!ST.bhg[k]}" style="--c:${BHG[k][2]}" title="${BHG[k][1]}">${bhgLbl(k, ST.t)}</button>`).join('')}</div>
+      <div class="fk">${SPM(ST.t) ? 'KERTAS' : 'BAHAGIAN'}</div>
+      ${SPM(ST.t) ? (() => { const k2 = ['X', 'Y', 'Z'].some(k => ST.bhg[k]);
+        return `<div class="fkt"><button class="chip" data-bhg="A" aria-pressed="${!!ST.bhg.A}" style="--c:var(--A)">Kertas 1 <small>Objektif</small></button>
+          <button class="chip" data-kt2 aria-pressed="${k2}" aria-expanded="${k2}" style="--c:var(--B)">Kertas 2 <small>Struktur</small></button>
+          ${k2 ? `<div class="fks" role="group" aria-label="Bahagian Kertas 2">${['X', 'Y', 'Z'].map(k => `<button class="chip" data-bhg="${k}" aria-pressed="${!!ST.bhg[k]}" style="--c:${BHG[k][2]}">Bahagian ${BHG[k][0]}</button>`).join('')}</div>` : ''}</div>`; })()
+      : `<div class="fb">${['A', 'B', 'C'].map(k => `<button class="chip" data-bhg="${k}" aria-pressed="${!!ST.bhg[k]}" style="--c:${BHG[k][2]}" title="${BHG[k][1]}">${k}</button>`).join('')}</div>`}
       <div class="fk">ARAS</div>
       <div class="fb">${['R', 'S', 'T'].map(k => `<button class="chip" data-aras="${k}" aria-pressed="${!!ST.aras[k]}" style="--c:${ARAS[k][1]}">${ARAS[k][0]}</button>`).join('')}</div>
       <div class="fk">BAB</div>
@@ -464,7 +468,10 @@ function bind(ed) {
   app.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const [k, v] = b.dataset.rm.split(':');
     if (k === 'bab') ST.bab = ST.bab.filter(x => x !== +v); else ST[k][v] = false; render(true); });
   app.querySelectorAll('[data-rmi]').forEach(b => b.onclick = () => { P().items.splice(+b.dataset.rmi, 1); save(); render(true); });
-  app.querySelectorAll('[data-bhg]').forEach(b => b.onclick = () => { ST.bhg[b.dataset.bhg] = !ST.bhg[b.dataset.bhg]; render(true); });
+  app.querySelectorAll('[data-bhg]').forEach(b => b.onclick = () => { ST.bhg[b.dataset.bhg] = !ST.bhg[b.dataset.bhg];
+    if (['X', 'Y', 'Z'].includes(b.dataset.bhg) && !['X', 'Y', 'Z'].some(k => ST.bhg[k])) ST.bhg.X = ST.bhg.Y = ST.bhg.Z = false; render(true); });
+  // Kertas 2: pilih = semua bahagian A/B/C; tekan lagi = buang
+  app.querySelectorAll('[data-kt2]').forEach(b => b.onclick = () => { const on = !['X', 'Y', 'Z'].some(k => ST.bhg[k]); ST.bhg.X = ST.bhg.Y = ST.bhg.Z = on; render(true); });
   app.querySelectorAll('[data-aras]').forEach(b => b.onclick = () => { ST.aras[b.dataset.aras] = !ST.aras[b.dataset.aras]; render(true); });
   app.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => { const id = b.dataset.ans; ST.open[id] = !ST.open[id]; b.closest('.q').querySelector('.an').classList.toggle('on', ST.open[id]); });
   const ks = app.querySelector('.kp .ks'); if (ks) { ks.scrollTop = ST.ksTop || 0; ST.ksTop = ks.scrollTop; ks.onscroll = () => { ST.ksTop = ks.scrollTop; }; }

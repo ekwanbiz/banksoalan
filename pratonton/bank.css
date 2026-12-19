@@ -432,3 +432,8 @@ h1,h2,.brand b,.tabs b,.fa>b{font-family:"Plus Jakarta Sans",Inter,sans-serif}
 .p1{font-style:italic;margin:0 0 8px;font-size:10.5pt}
 .mx{display:inline-grid;gap:0 .7em;align-items:center;text-align:center;vertical-align:middle;padding:2px 7px;margin:2px .15em;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:7px;line-height:1.35}
 .tg .bX{background:var(--Abg);color:var(--A)}.tg .bY{background:var(--Bbg);color:var(--B)}.tg .bZ{background:var(--Cbg);color:var(--C)}
+.fkt{display:flex;flex-direction:column;gap:6px}
+.fkt>.chip{height:44px;justify-content:flex-start;text-align:left;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.fkt>.chip small{font-weight:600;color:var(--p);font-size:12px}
+.fks{display:flex;flex-direction:column;gap:4px;margin:0 0 2px 14px;padding-left:10px;border-left:2px solid var(--line)}
+.fks .chip{height:38px;justify-content:flex-start;font-size:13px;display:flex;align-items:center}

@@ -118,7 +118,7 @@ function binaPilih(st) {
   const pool = DATA[BP.t].filter(q => babsOf(q).some(b => BP.babs.includes(b)));
   const kump = BPKUMP(st, BP.n).map(([b, k]) => ({ b, k, pool: pool.filter(q => b === 'AB' ? q.bhg === 'A' || q.bhg === 'B' : q.bhg === b) }));
   const kurang = kump.filter(g => g.pool.length < g.k);
-  const nm = b => b === 'AB' ? 'A dan B' : SPM(BP.t) ? (b === 'A' ? 'Kertas 1' : 'Kertas 2 ' + BHG[b][3].replace('K2 · ', 'Bahagian ')) : 'Bahagian ' + b;
+  const nm = b => b === 'AB' ? 'A dan B' : SPM(BP.t) ? (b === 'A' ? 'Kertas 1' : BHG[b][3]) : 'Bahagian ' + b;
   if (kurang.length) return { err: `Soalan tidak cukup dalam bab dipilih: ${kurang.map(g => `${nm(g.b)} perlu ${g.k}, ada ${g.pool.length}`).join('; ')}. Tambah bab lain${SPM(BP.t) ? ' atau kurangkan bilangan soalan' : ''}.` };
   kump.forEach(g => { g.sel = sampel(g.pool, g.k); });
   const semua = () => kump.flatMap(g => g.sel);

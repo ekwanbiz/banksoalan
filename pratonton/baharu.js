@@ -8,6 +8,9 @@ const TGL = `<svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="
 const KILAT = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
 const TWARNA = { 1: '#0F8C7E', 2: '#4F46E5', 3: '#D9432A', 4: '#B45309', 5: '#7C3AED' };
 const ADA = t => t <= 3;
+// Bilangan soalan dikira ikut bahagian kecil: B/C yang ada (a)(b)(c) dikira satu-satu
+const kiraKecil = t => (DATA[t] || []).reduce((n, q) => n + (q.bhg !== 'A' && q.parts ? q.parts.length : 1), 0);
+const nombor = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
 
 /* ---------- login: satu akaun dikongsi ---------- */
 const MASUK_KEY = 'bs-pratonton-masuk';
@@ -76,15 +79,15 @@ function viewSoon(t) {
 /* ---------- halaman utama ---------- */
 viewUtama = function () {
   const kad = [1, 2, 3, 4, 5].map(t => ADA(t)
-    ? `<a class="tk on" href="#/t/${t}" style="--tc:${TWARNA[t]}"><b>${t}</b><span><b>Tingkatan ${t}</b><small>${DATA[t].length} soalan · format UASA</small></span><i aria-hidden="true">→</i></a>`
+    ? `<a class="tk on" href="#/t/${t}" style="--tc:${TWARNA[t]}"><b>${t}</b><span><b>Tingkatan ${t}</b><small>${nombor(kiraKecil(t))} soalan · format UASA</small></span><i aria-hidden="true">→</i></a>`
     : `<a class="tk" href="#/t/${t}" style="--tc:${TWARNA[t]}"><b>${t}</b><span><b>Tingkatan ${t}</b><small>Format SPM · akan datang</small></span><i aria-hidden="true">→</i></a>`).join('');
-  const jum = DATA[1].length + DATA[2].length + DATA[3].length;
+  const jum = kiraKecil(1) + kiraKecil(2) + kiraKecil(3);
   return `<main class="wrap lp2">
     <section class="hero">
       <div class="hl">${LOGO(64, 'Logo Bank Soalan')}<span class="ey">UASA &amp; SPM · KSSM</span>
         <h1>Bank Soalan <span>Matematik</span></h1>
         <p>Pilih soalan Tingkatan 1 hingga 5, susun kertas sendiri, kemudian cetak atau muat turun Word bersama skema.</p>
-        <div class="pl"><span>${String(jum).replace(/\B(?=(\d{3})+$)/g, ' ')} soalan</span><span>Bahagian A, B, C</span><span>BM + BI</span></div></div>
+        <div class="pl"><span>${nombor(jum)} soalan</span><span>Bahagian A, B, C</span><span>BM + BI</span></div></div>
       <div class="hr"><span class="hk">Pilih tingkatan untuk mula</span>${kad}
         <a class="bpb" href="#/bina">${KILAT}<span>Bina pantas</span><small>Kertas rawak, aras 5:3:2</small></a></div>
     </section>

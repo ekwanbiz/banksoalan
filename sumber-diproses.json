@@ -1460,6 +1460,30 @@
     "T3S7-C06"
    ],
    "nota": "Buku penerbit: rujukan gaya sahaja. Soalan lakar lokus, lukis pelan/dongakan dan rajah diganti soalan bertulis."
+  },
+  {
+   "nama": "SPM_Topikal-2023_T4-Bab01_Fungsi-Kuadratik.pdf",
+   "nama_asal": "1. FUNGSI KUADRATIK 2023 by @cikgufarhanmath.pdf",
+   "sha16": "92119ab81b056172",
+   "tarikh_proses": "2026-12-20",
+   "set": "T4 Bab 1 (K2)",
+   "soalan_ids": [
+    "T4B1-01",
+    "T4B1-02",
+    "T4B1-03",
+    "T4B1-04",
+    "T4B1-05",
+    "T4B1-06",
+    "T4B1-07",
+    "T4B1-08",
+    "T4B1-09",
+    "T4B1-10",
+    "T4B1-11",
+    "T4B1-12",
+    "T4B1-13",
+    "T4B1-14",
+    "T4B1-15"
+   ]
   }
  ]
 }

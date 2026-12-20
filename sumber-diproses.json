@@ -1799,6 +1799,156 @@
    "tarikh_proses": "2026-12-20",
    "set": "Kertas 1 (rujukan gaya) → T4K1-01..27, T5K1-01..23",
    "soalan_ids": []
+  },
+  {
+   "nama": "SPM_Topikal-2023_Asas-T1-T2_Algebra-Persamaan.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "95b51e6a3e0ca692",
+   "tarikh_proses": "2026-12-20",
+   "set": "Asas → T1–T3 Bahagian C",
+   "soalan_ids": []
+  },
+  {
+   "nama": "SPM_Topikal-2023_Asas-T1-T3_Perimeter-Luas-Isipadu.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "f785d4f7dea1e1fb",
+   "tarikh_proses": "2026-12-20",
+   "set": "Asas → T1–T3 Bahagian C",
+   "soalan_ids": []
+  },
+  {
+   "nama": "SPM_Topikal-2023_Asas-T1_Nisbah-Kadar-Kadaran.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "fba74fbab23c7af1",
+   "tarikh_proses": "2026-12-20",
+   "set": "Asas → T1–T3 Bahagian C",
+   "soalan_ids": [
+    "T1S11-C01"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_Asas-T1_Persamaan-Linear-Serentak.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "ee4b2fd2e2a4bad7",
+   "tarikh_proses": "2026-12-20",
+   "set": "Asas → T1–T3 Bahagian C",
+   "soalan_ids": [
+    "T1S11-C02"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_Asas-T2-T3_Garis-Lurus.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "a37606f7dd205378",
+   "tarikh_proses": "2026-12-20",
+   "set": "Asas → T1–T3 Bahagian C",
+   "soalan_ids": []
+  },
+  {
+   "nama": "SPM_Topikal-2023_Asas-T2_Bulatan.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "5883b86a55de94eb",
+   "tarikh_proses": "2026-12-20",
+   "set": "Asas → T1–T3 Bahagian C",
+   "soalan_ids": [
+    "T2S22-C01"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_Asas-T2_Graf-Fungsi.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "1289d9e77ce5ca41",
+   "tarikh_proses": "2026-12-20",
+   "set": "Asas → T1–T3 Bahagian C",
+   "soalan_ids": [
+    "T2S22-C02"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_Asas-T3_Lokus.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "aebd6bf9da65bdc4",
+   "tarikh_proses": "2026-12-20",
+   "set": "Asas → T1–T3 Bahagian C",
+   "soalan_ids": [
+    "T3S8-C03"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_Asas-T3_Pelan-Dongakan.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "a7d2d137b52cf9a7",
+   "tarikh_proses": "2026-12-20",
+   "set": "Asas → T1–T3 Bahagian C",
+   "soalan_ids": [
+    "T3S8-C03"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_Asas-T3_Simpanan-Pelaburan-Kredit-Hutang.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "724d46e161b2248f",
+   "tarikh_proses": "2026-12-20",
+   "set": "Asas → T1–T3 Bahagian C",
+   "soalan_ids": [
+    "T3S8-C01"
+   ]
+  },
+  {
+   "nama": "T3_UPSA-2023.pdf",
+   "nama_asal": "T3_UPSA-2023.pdf",
+   "sha16": "62282ab9e538ecd1",
+   "tarikh_proses": "2026-12-20",
+   "set": "T3 Set 9",
+   "soalan_ids": [
+    "T3S9-A01",
+    "T3S9-A02",
+    "T3S9-A03",
+    "T3S9-A04",
+    "T3S9-A05",
+    "T3S9-A06",
+    "T3S9-A07",
+    "T3S9-A08",
+    "T3S9-A09",
+    "T3S9-A10",
+    "T3S9-A11",
+    "T3S9-A12",
+    "T3S9-A13",
+    "T3S9-A14",
+    "T3S9-A15",
+    "T3S9-A16",
+    "T3S9-C01",
+    "T3S9-C02",
+    "T3S9-C03"
+   ]
+  },
+  {
+   "nama": "T3_Sumatif1-2022_SMKConventKlang_DenganSkema.pdf",
+   "nama_asal": "T3_Sumatif1-2022_SMKConventKlang_DenganSkema.pdf",
+   "sha16": "aad7752e276d82fb",
+   "tarikh_proses": "2026-12-20",
+   "set": "T3 Set 9",
+   "soalan_ids": [
+    "T3S9-A01",
+    "T3S9-A02",
+    "T3S9-A03",
+    "T3S9-A04",
+    "T3S9-A05",
+    "T3S9-A06",
+    "T3S9-A07",
+    "T3S9-A08",
+    "T3S9-A09",
+    "T3S9-A10",
+    "T3S9-A11",
+    "T3S9-A12",
+    "T3S9-A13",
+    "T3S9-A14",
+    "T3S9-A15",
+    "T3S9-A16",
+    "T3S9-C01",
+    "T3S9-C02",
+    "T3S9-C03"
+   ]
   }
  ]
 }

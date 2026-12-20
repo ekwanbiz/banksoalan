@@ -1,0 +1,60 @@
+'use strict';
+/* =================== BANK SOALAN · TINGKATAN 3 · SET 9 (format UASA, Bab 1–5: 16 A · 3 C) ===================
+   Set 9 (20 Dis 2026). Diolah semula berdasarkan bentuk dan aras soalan UPSA T3 2023 dan Pentaksiran Sumatif 1 T3 2022
+   (rujukan gaya sahaja). Dimuat selepas t3.js. */
+
+BS_T3.push(
+  { id: 'T3S9-A01', bhg: 'A', bab: 1, kon: 'Mengaplikasi', aras: 'R', why: 'Hukum kuasa bagi kuasa dan indeks negatif', m: 1,
+    q: '(5⁻²)⁴ =', qe: '(5⁻²)⁴ =', pil: ['−5⁸', 'FR(1|5⁸)', 'FR(1|5⁶)', '5⁸'], jaw: 'B' },
+  { id: 'T3S9-A02', bhg: 'A', bab: 1, kon: 'Mengaplikasi', aras: 'S', why: 'Bahagi pekali dan tolak indeks: ½ − 3/2 = −1', m: 1,
+    q: 'Permudahkan 24<i>x</i><sup>1/2</sup> ÷ 4<i>x</i><sup>3/2</sup>.', qe: 'Simplify 24<i>x</i><sup>1/2</sup> ÷ 4<i>x</i><sup>3/2</sup>.', pil: ['FR(6|<i>x</i>)', '6<i>x</i>', 'FR(<i>x</i>|6)', 'FR(1|6<i>x</i>)'], jaw: 'A' },
+  { id: 'T3S9-A03', bhg: 'A', bab: 1, kon: 'Mengaplikasi', aras: 'R', why: '9q⁸ × 2q⁻⁵ = 18q³', m: 1,
+    q: 'Permudahkan (3<i>q</i>⁴)² × 2<i>q</i>⁻⁵.', qe: 'Simplify (3<i>q</i>⁴)² × 2<i>q</i>⁻⁵.', pil: ['6<i>q</i>³', '18<i>q</i>³', '18<i>q</i>⁸', '9<i>q</i>³'], jaw: 'B' },
+  { id: 'T3S9-A04', bhg: 'A', bab: 1, kon: 'Menganalisis', aras: 'T', why: '3²ˣ = 3³ → x = 3/2; 4^(3/2) = 8', m: 1,
+    q: 'Diberi 9<sup><i>x</i></sup> = 27, cari nilai 4<sup><i>x</i></sup>.', qe: 'Given 9<sup><i>x</i></sup> = 27, find the value of 4<sup><i>x</i></sup>.', pil: ['6', '8', '16', 'FR(3|2)'], jaw: 'B' },
+  { id: 'T3S9-A05', bhg: 'A', bab: 1, kon: 'Mengaplikasi', aras: 'S', why: '125 × 25² = 5⁷ → 2h − 1 = 7', m: 1,
+    q: 'Diberi 5<sup>2<i>h</i> − 1</sup> = 125 × 25², cari nilai <i>h</i>.', qe: 'Given 5<sup>2<i>h</i> − 1</sup> = 125 × 25², find the value of <i>h</i>.', pil: ['3', '4', '5', '7'], jaw: 'B' },
+  { id: 'T3S9-A06', bhg: 'A', bab: 2, kon: 'Mengaplikasi', aras: 'R', why: 'Angka bererti pertama ialah 5; digit keempat 4 &lt; 5', m: 1,
+    q: 'Bundarkan 0.050846 kepada 3 angka bererti.', qe: 'Round off 0.050846 to 3 significant figures.', pil: ['0.0508', '0.0509', '0.050', '0.051'], jaw: 'A' },
+  { id: 'T3S9-A07', bhg: 'A', bab: 2, kon: 'Memahami', aras: 'R', why: 'Alihkan titik perpuluhan 4 tempat ke kanan', m: 1,
+    q: 'Ungkapkan 0.000607 dalam bentuk piawai.', qe: 'Express 0.000607 in standard form.', pil: ['6.07 × 10⁻⁴', '6.07 × 10⁻³', '6.07 × 10⁴', '60.7 × 10⁻⁵'], jaw: 'A' },
+  { id: 'T3S9-A08', bhg: 'A', bab: 2, kon: 'Memahami', aras: 'R', why: 'Sifar selepas digit bukan sifar dalam perpuluhan adalah bererti: 4, 0, 5, 0', m: 1,
+    q: 'Tentukan bilangan angka bererti bagi nombor 0.04050.', qe: 'Determine the number of significant figures of the number 0.04050.', pil: ['3', '4', '5', '6'], jaw: 'B' },
+  { id: 'T3S9-A09', bhg: 'A', bab: 2, kon: 'Mengaplikasi', aras: 'S', why: '3.5 × 10³ × 10 × 6', m: 1,
+    q: 'Sebuah mesin menghasilkan 3.5 × 10³ biji kuih setiap jam. Mesin itu beroperasi 10 jam sehari selama 6 hari. Cari jumlah kuih yang dihasilkan.', qe: 'A machine produces 3.5 × 10³ cakes every hour. The machine operates 10 hours a day for 6 days. Find the total number of cakes produced.', pil: ['2.1 × 10⁴', '2.1 × 10⁵', '3.5 × 10⁵', '6.0 × 10⁴'], jaw: 'B' },
+  { id: 'T3S9-A10', bhg: 'A', bab: 3, kon: 'Memahami', aras: 'R', why: 'Akaun semasa membolehkan pembayaran melalui cek', m: 1,
+    q: 'Puan Hana ialah seorang usahawan yang membuat bayaran kepada pembekal melalui cek. Jenis akaun manakah yang dimilikinya?', qe: 'Puan Hana is an entrepreneur who pays her suppliers by cheque. Which type of account does she own?', pil: ['Akaun simpanan tetap', 'Akaun simpanan emas', 'Akaun simpanan', 'Akaun semasa'], pe: ['Fixed deposit account', 'Gold savings account', 'Savings account', 'Current account'], jaw: 'D' },
+  { id: 'T3S9-A11', bhg: 'A', bab: 3, kon: 'Mengaplikasi', aras: 'T', why: 'ROI = (dividen 270 + keuntungan modal 900) ÷ 5 400 × 100%', m: 1,
+    q: 'Puan Zainab membeli 3 000 unit amanah pada harga RM1.80 seunit. Dividen sebanyak 5% dibayar pada akhir tahun. Dia kemudian menjual semua unit itu pada harga RM2.10 seunit. Hitung nilai pulangan pelaburannya.', qe: 'Puan Zainab bought 3 000 units of unit trust at RM1.80 per unit. A dividend of 5% was paid at the end of the year. She then sold all the units at RM2.10 per unit. Calculate her return on investment.', pil: ['5.0%', '16.7%', '21.7%', '26.7%'], jaw: 'C' },
+  { id: 'T3S9-A12', bhg: 'A', bab: 3, kon: 'Mengaplikasi', aras: 'S', why: 'Kos purata = jumlah kos ÷ jumlah unit = 13 200 ÷ 10 000', m: 1,
+    q: 'Atiqah membeli 5 000 unit saham pada RM1.20 seunit, 3 000 unit pada RM1.50 seunit dan 2 000 unit pada RM1.35 seunit. Hitung kos purata seunit saham yang dibelinya.', qe: 'Atiqah bought 5 000 units of shares at RM1.20 per unit, 3 000 units at RM1.50 per unit and 2 000 units at RM1.35 per unit. Calculate the average cost per unit of the shares she bought.', pil: ['RM1.32', 'RM1.35', 'RM1.38', 'RM1.40'], jaw: 'A' },
+  { id: 'T3S9-A13', bhg: 'A', bab: 4, kon: 'Mengaplikasi', aras: 'R', why: '24 cm : 4 800 cm', m: 1,
+    q: 'Tinggi model sebuah bangunan ialah 24 cm. Tinggi sebenar bangunan itu ialah 48 m. Cari skala yang digunakan.', qe: 'The height of a model of a building is 24 cm. The actual height of the building is 48 m. Find the scale used.', pil: ['1 : 2', '1 : 20', '1 : 200', '1 : 2 000'], jaw: 'C' },
+  { id: 'T3S9-A14', bhg: 'A', bab: 4, kon: 'Mengaplikasi', aras: 'S', why: '1 cm mewakili 8 km; 52 ÷ 8', m: 1,
+    q: 'Jarak 24 km diwakili oleh 3 cm pada sebuah peta. Cari jarak pada peta itu yang mewakili jarak sebenar 52 km.', qe: 'A distance of 24 km is represented by 3 cm on a map. Find the distance on the map that represents an actual distance of 52 km.', pil: ['5.5 cm', '6 cm', '6.5 cm', '7 cm'], jaw: 'C' },
+  { id: 'T3S9-A15', bhg: 'A', bab: 5, kon: 'Mengaplikasi', aras: 'S', why: 'PR = RT(8² + 15²) = 17; kos ∠PRQ = QR ÷ PR', m: 1,
+    q: 'Segi tiga PQR bersudut tegak di Q dengan PQ = 8 cm dan QR = 15 cm. Cari nilai kos ∠PRQ.', qe: 'Triangle PQR is right-angled at Q with PQ = 8 cm and QR = 15 cm. Find the value of cos ∠PRQ.', pil: ['FR(8|15)', 'FR(8|17)', 'FR(15|17)', 'FR(17|15)'], jaw: 'C' },
+  { id: 'T3S9-A16', bhg: 'A', bab: 5, kon: 'Menganalisis', aras: 'S', why: 'sin 0° = 0, sin 30° = 0.5, kos 30° = 0.866, kos 0° = 1', m: 1,
+    q: 'Susun nilai-nilai berikut dalam tertib menaik.<br>sin 0°, sin 30°, kos 0°, kos 30°', qe: 'Arrange the following values in ascending order.<br>sin 0°, sin 30°, cos 0°, cos 30°', pil: ['sin 0°, sin 30°, kos 30°, kos 0°', 'sin 0°, kos 0°, sin 30°, kos 30°', 'sin 30°, kos 30°, sin 0°, kos 0°', 'kos 0°, kos 30°, sin 30°, sin 0°'], pe: ['sin 0°, sin 30°, cos 30°, cos 0°', 'sin 0°, cos 0°, sin 30°, cos 30°', 'sin 30°, cos 30°, sin 0°, cos 0°', 'cos 0°, cos 30°, sin 30°, sin 0°'], jaw: 'A' },
+  { id: 'T3S9-C01', bhg: 'C', bab: 1, babs: [1, 4], kbat: true, parts: [
+    { l: '(a)', m: 3, aras: 'S', kon: 'Mengaplikasi', q: 'Permudahkan FR((<i>x</i>³<i>y</i>⁻²)² × 4<i>x</i>²<i>y</i>|(16<i>x</i>⁴<i>y</i>⁶)<sup>1/2</sup>).', qe: 'Simplify FR((<i>x</i>³<i>y</i>⁻²)² × 4<i>x</i>²<i>y</i>|(16<i>x</i>⁴<i>y</i>⁶)<sup>1/2</sup>).',
+      sk: '<i>x</i>⁶<i>y</i>⁻⁴ × 4<i>x</i>²<i>y</i> atau 4<i>x</i>²<i>y</i>³ <b>K1</b><br>FR(4<i>x</i>⁸<i>y</i>⁻³|4<i>x</i>²<i>y</i>³) <b>K1</b><br><i>x</i>⁶<i>y</i>⁻⁶ atau FR(<i>x</i>⁶|<i>y</i>⁶) <b>N1</b>' },
+    { l: '(b)', m: 4, aras: 'T', kon: 'Menganalisis', q: '(i) Diberi 8<i>p</i>⁴ × 2<i>p</i> ÷ <i>p</i>² = 2¹⁹ dengan keadaan <i>p</i> ialah nombor dalam bentuk indeks dengan asas 2. Hitung nilai <i>p</i>.<br>(ii) Apakah digit sa bagi 3¹⁰⁰?', qe: '(i) Given 8<i>p</i>⁴ × 2<i>p</i> ÷ <i>p</i>² = 2¹⁹ where <i>p</i> is a number in index form with base 2. Calculate the value of <i>p</i>.<br>(ii) What is the units digit of 3¹⁰⁰?',
+      sk: '(i) 2⁴<i>p</i>³ = 2¹⁹ → <i>p</i>³ = 2¹⁵ <b>K1</b><br><i>p</i> = 2⁵ = 32 <b>N1</b><br>(ii) Pola digit sa 3, 9, 7, 1 berulang setiap 4 kuasa <b>K1</b><br>1 <b>N1</b>' },
+    { l: '(c)', m: 3, aras: 'S', kon: 'Mengaplikasi', q: 'Ammar melukis sebuah bangunan dengan skala 1 : 2 500. Tinggi bangunan dalam lukisan ialah 3.6 cm. Hitung tinggi sebenar bangunan itu, dalam m.', qe: 'Ammar draws a building with a scale of 1 : 2 500. The height of the building in the drawing is 3.6 cm. Calculate the actual height of the building, in m.',
+      sk: '3.6 × 2 500 <b>K1</b><br>9 000 cm <b>K1</b><br>90 m <b>N1</b>' }] },
+  { id: 'T3S9-C02', bhg: 'C', bab: 2, babs: [2, 5], kbat: true, parts: [
+    { l: '(a)', m: 4, aras: 'R', kon: 'Mengaplikasi', q: 'Bundarkan nombor berikut kepada 2 angka bererti.<br>(i) 0.04017<br>(ii) 38 562<br>(iii) 60.74<br>(iv) 0.0855', qe: 'Round off the following numbers to 2 significant figures.<br>(i) 0.04017<br>(ii) 38 562<br>(iii) 60.74<br>(iv) 0.0855',
+      sk: '(i) 0.040 <b>P1</b><br>(ii) 39 000 <b>P1</b><br>(iii) 61 <b>P1</b><br>(iv) 0.086 <b>P1</b>' },
+    { l: '(b)', m: 3, aras: 'S', kon: 'Mengaplikasi', q: 'Hitung 0.0000526 − 3.1 × 10⁻⁶. Nyatakan jawapan dalam bentuk piawai.', qe: 'Calculate 0.0000526 − 3.1 × 10⁻⁶. State the answer in standard form.',
+      sk: '5.26 × 10⁻⁵ atau 0.31 × 10⁻⁵ <b>K1</b><br>(5.26 − 0.31) × 10⁻⁵ <b>K1</b><br>4.95 × 10⁻⁵ <b>N1</b>' },
+    { l: '(c)', m: 3, aras: 'S', kon: 'Mengaplikasi', q: 'Seutas wayar sepanjang 30 m menyokong sebatang pokok tegak. Wayar itu membentuk sudut 65° dengan tanah. Cari jarak, dalam m, dari hujung atas wayar ke pangkal pokok itu. Berikan jawapan betul kepada meter yang terdekat.', qe: 'A 30 m wire supports a vertical tree. The wire makes an angle of 65° with the ground. Find the distance, in m, from the top end of the wire to the base of the tree. Give the answer to the nearest metre.',
+      sk: 'sin 65° = FR(<i>h</i>|30) <b>K1</b><br><i>h</i> = 30 sin 65° = 27.19 <b>K1</b><br>27 m <b>N1</b>' }] },
+  { id: 'T3S9-C03', bhg: 'C', bab: 3, babs: [3, 5], kbat: true, parts: [
+    { l: '(a)', m: 3, aras: 'S', kon: 'Mengaplikasi', q: 'Baiyah membuat pinjaman kereta sebanyak RM90 000 dengan kadar faedah 3.2% setahun selama 7 tahun. Hitung bayaran ansuran bulanannya.', qe: 'Baiyah takes a car loan of RM90 000 at an interest rate of 3.2% per annum for 7 years. Calculate her monthly instalment.',
+      sk: 'Faedah = 90 000 × 0.032 × 7 = 20 160 <b>K1</b><br>FR(90 000 + 20 160|84) <b>K1</b><br>RM1 311.43 <b>N1</b>' },
+    { l: '(b)', m: 4, aras: 'T', kon: 'Menilai', q: 'Amri ingin membuat pinjaman peribadi sebanyak RM100 000. Bank X menawarkan bayaran balik bulanan RM1 150 selama 12 tahun, manakala bank Y menawarkan bayaran balik bulanan RM1 300 selama 10 tahun. Bank manakah yang menawarkan kadar faedah setahun yang lebih rendah? Tunjukkan pengiraan anda.', qe: 'Amri wants to take a personal loan of RM100 000. Bank X offers a monthly repayment of RM1 150 for 12 years, while bank Y offers a monthly repayment of RM1 300 for 10 years. Which bank offers a lower interest rate per annum? Show your calculation.',
+      sk: 'Bank X: faedah = 1 150 × 144 − 100 000 = 65 600; kadar = FR(65 600|100 000 × 12) = 5.47% <b>K1</b><br>Bank Y: faedah = 1 300 × 120 − 100 000 = 56 000; kadar = FR(56 000|100 000 × 10) = 5.6% <b>K1</b><br>5.47% dan 5.6% <b>N1</b><br>Bank X <b>N1</b>' },
+    { l: '(c)', m: 3, aras: 'S', kon: 'Mengaplikasi', q: 'Dalam segi tiga PQR bersudut tegak di Q, PR = 26 cm dan sin ∠QPR = FR(5|13). Hitung panjang PQ.', qe: 'In triangle PQR right-angled at Q, PR = 26 cm and sin ∠QPR = FR(5|13). Calculate the length of PQ.',
+      sk: 'QR = FR(5|13) × 26 = 10 cm <b>K1</b><br>PQ = RT(26² − 10²) <b>K1</b><br>24 cm <b>N1</b>' }] }
+);

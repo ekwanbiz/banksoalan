@@ -1484,6 +1484,65 @@
     "T4B1-14",
     "T4B1-15"
    ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T4-Bab02_Asas-Nombor.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "9799d1b8d1377716",
+   "tarikh_proses": "2026-12-20",
+   "set": "T4 Bab 2 (K2)",
+   "soalan_ids": [
+    "T4B2-01",
+    "T4B2-02",
+    "T4B2-03",
+    "T4B2-04",
+    "T4B2-05",
+    "T4B2-06",
+    "T4B2-07",
+    "T4B2-08",
+    "T4B2-09"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T4-Bab03_Penaakulan-Logik.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "d9335d38babc30a8",
+   "tarikh_proses": "2026-12-20",
+   "set": "T4 Bab 3 (K2)",
+   "soalan_ids": [
+    "T4B3-01",
+    "T4B3-02",
+    "T4B3-03",
+    "T4B3-04",
+    "T4B3-05",
+    "T4B3-06",
+    "T4B3-07",
+    "T4B3-08",
+    "T4B3-09",
+    "T4B3-10",
+    "T4B3-11",
+    "T4B3-12"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T4-Bab04_Operasi-Set.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "460215fac0482726",
+   "tarikh_proses": "2026-12-20",
+   "set": "T4 Bab 4 (K2)",
+   "soalan_ids": [
+    "T4B4-01",
+    "T4B4-02",
+    "T4B4-03",
+    "T4B4-04",
+    "T4B4-05",
+    "T4B4-06",
+    "T4B4-07",
+    "T4B4-08",
+    "T4B4-09",
+    "T4B4-10",
+    "T4B4-11"
+   ]
   }
  ]
 }

@@ -1543,6 +1543,117 @@
     "T4B4-10",
     "T4B4-11"
    ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T4-Bab05_Rangkaian-Teori-Graf.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "59bb9dd149df2e70",
+   "tarikh_proses": "2026-12-20",
+   "set": "T4 Bab 5 (K2)",
+   "soalan_ids": [
+    "T4B5-01",
+    "T4B5-02",
+    "T4B5-03",
+    "T4B5-04",
+    "T4B5-05",
+    "T4B5-06",
+    "T4B5-07"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T4-Bab06_Ketaksamaan-Linear.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "8144d876cb1616ad",
+   "tarikh_proses": "2026-12-20",
+   "set": "T4 Bab 6 (K2)",
+   "soalan_ids": [
+    "T4B6-01",
+    "T4B6-02",
+    "T4B6-03",
+    "T4B6-04",
+    "T4B6-05",
+    "T4B6-06",
+    "T4B6-07"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T4-Bab07_Graf-Gerakan.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "e7c5582b40844019",
+   "tarikh_proses": "2026-12-20",
+   "set": "T4 Bab 7 (K2)",
+   "soalan_ids": [
+    "T4B7-01",
+    "T4B7-02",
+    "T4B7-03",
+    "T4B7-04",
+    "T4B7-05",
+    "T4B7-06",
+    "T4B7-07",
+    "T4B7-08",
+    "T4B7-09"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T4-Bab08-T5-Bab07_Sukatan-Serakan.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "702e5fcb791b93aa",
+   "tarikh_proses": "2026-12-20",
+   "set": "T4 Bab 8 + T5 Bab 7 (K2)",
+   "soalan_ids": [
+    "T4B8-01",
+    "T4B8-02",
+    "T4B8-03",
+    "T4B8-04",
+    "T4B8-05",
+    "T4B8-06",
+    "T4B8-07",
+    "T5B7-01",
+    "T5B7-02",
+    "T5B7-03",
+    "T5B7-04",
+    "T5B7-05"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T4-Bab09_Kebarangkalian.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "5767d242e16abb9d",
+   "tarikh_proses": "2026-12-20",
+   "set": "T4 Bab 9 (K2)",
+   "soalan_ids": [
+    "T4B9-01",
+    "T4B9-02",
+    "T4B9-03",
+    "T4B9-04",
+    "T4B9-05",
+    "T4B9-06",
+    "T4B9-07",
+    "T4B9-08",
+    "T4B9-09",
+    "T4B9-10",
+    "T4B9-11",
+    "T4B9-12",
+    "T4B9-13"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T4-Bab10_Pengurusan-Kewangan.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "6b74095971c03cb9",
+   "tarikh_proses": "2026-12-20",
+   "set": "T4 Bab 10 (K2)",
+   "soalan_ids": [
+    "T4B10-01",
+    "T4B10-02",
+    "T4B10-03",
+    "T4B10-04",
+    "T4B10-05",
+    "T4B10-06",
+    "T4B10-07",
+    "T4B10-08",
+    "T4B10-09"
+   ]
   }
  ]
 }

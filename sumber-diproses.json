@@ -1654,6 +1654,127 @@
     "T4B10-08",
     "T4B10-09"
    ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T5-Bab01_Ubahan.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "bda33c08d97b3f84",
+   "tarikh_proses": "2026-12-20",
+   "set": "T5 Bab 1 (K2)",
+   "soalan_ids": [
+    "T5B1-01",
+    "T5B1-02",
+    "T5B1-03",
+    "T5B1-04",
+    "T5B1-05",
+    "T5B1-06",
+    "T5B1-07"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T5-Bab02_Matriks.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "8f3039906922db0b",
+   "tarikh_proses": "2026-12-20",
+   "set": "T5 Bab 2 (K2)",
+   "soalan_ids": [
+    "T5B2-01",
+    "T5B2-02",
+    "T5B2-03",
+    "T5B2-04",
+    "T5B2-05",
+    "T5B2-06",
+    "T5B2-07",
+    "T5B2-08",
+    "T5B2-09",
+    "T5B2-10"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T5-Bab03_Insurans.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "2feebe07ad22368f",
+   "tarikh_proses": "2026-12-20",
+   "set": "T5 Bab 3 (K2)",
+   "soalan_ids": [
+    "T5B3-01",
+    "T5B3-02",
+    "T5B3-03",
+    "T5B3-04",
+    "T5B3-05",
+    "T5B3-06",
+    "T5B3-07",
+    "T5B3-08",
+    "T5B3-09",
+    "T5B3-10"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T5-Bab04_Percukaian.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "e272708c2886efe8",
+   "tarikh_proses": "2026-12-20",
+   "set": "T5 Bab 4 (K2)",
+   "soalan_ids": [
+    "T5B4-01",
+    "T5B4-02",
+    "T5B4-03",
+    "T5B4-04",
+    "T5B4-05",
+    "T5B4-06",
+    "T5B4-07",
+    "T5B4-08",
+    "T5B4-09",
+    "T5B4-10",
+    "T5B4-11",
+    "T5B4-12",
+    "T5B4-13"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T5-Bab05_Transformasi.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "6ee974183133014f",
+   "tarikh_proses": "2026-12-20",
+   "set": "T5 Bab 5 (K2)",
+   "soalan_ids": [
+    "T5B5-01",
+    "T5B5-02",
+    "T5B5-03",
+    "T5B5-04",
+    "T5B5-05",
+    "T5B5-06",
+    "T5B5-07"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T5-Bab06_Nisbah-Graf-Trigonometri.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "46a13a9b7fab1574",
+   "tarikh_proses": "2026-12-20",
+   "set": "T5 Bab 6 (K2)",
+   "soalan_ids": [
+    "T5B6-01",
+    "T5B6-02",
+    "T5B6-03",
+    "T5B6-04",
+    "T5B6-05",
+    "T5B6-06",
+    "T5B6-07",
+    "T5B6-08"
+   ]
+  },
+  {
+   "nama": "SPM_Topikal-2023_T5-Bab08_Pemodelan-Matematik.pdf",
+   "nama_asal": "(modul topikal @cikgufarhanmath 2023)",
+   "sha16": "2b90e24e2da89e05",
+   "tarikh_proses": "2026-12-20",
+   "set": "T5 Bab 8 (K2)",
+   "soalan_ids": [
+    "T5B8-01",
+    "T5B8-02",
+    "T5B8-03"
+   ]
   }
  ]
 }

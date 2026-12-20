@@ -24,7 +24,7 @@
       if (n.nodeType !== 1) return;
       const tg = n.tagName, cl = n.classList;
       if (tg === 'BR') { out.push(new D.TextRun({ break: 1 })); return; }
-      if (cl.contains('fr') || cl.contains('vc') || cl.contains('rt')) { out.push(new D.Math({ children: mathOf(n) })); return; }
+      if (cl.contains('fr') || cl.contains('vc') || cl.contains('rt') || cl.contains('mx')) { out.push(new D.Math({ children: mathOf(n) })); return; }
       if (cl.contains('ch')) { out.push(R([...n.children].map(c => c.textContent).join('    /    '), { italics: st.i, color: st.c, size: st.sz })); return; }
       const s2 = Object.assign({}, st);
       if (tg === 'I' || tg === 'EM') s2.i = true; if (tg === 'B' || tg === 'STRONG') s2.b = true;
@@ -40,6 +40,14 @@
     if (cl.contains('fr')) return [new D.MathFraction({ numerator: kids(n.children[0]), denominator: kids(n.children[1]) })];
     if (cl.contains('vc')) { const s = n.querySelectorAll('.fr>span'); return [new D.MathRoundBrackets({ children: [new D.MathFraction({ numerator: kids(s[0]), denominator: kids(s[1]), type: 'noBar' })] })]; }
     if (cl.contains('rt')) return [new D.MathRadical({ children: kids(n.querySelector('span')) })];
+    if (cl.contains('mx')) { // matriks: baris dalam pecahan tanpa garis, dalam kurungan
+      const nc = +((/repeat\((\d+)/.exec(n.getAttribute('style') || '') || [])[1] || 1), cs = [...n.children].map(c => c.textContent), rows = [];
+      for (let i = 0; i < cs.length; i += nc) rows.push(cs.slice(i, i + nc).join('    '));
+      const st = (a, b) => new D.MathFraction({ numerator: [new D.MathRun(a)], denominator: b, type: 'noBar' });
+      let inner = [new D.MathRun(rows[rows.length - 1])];
+      for (let i = rows.length - 2; i >= 0; i--) inner = [st(rows[i], inner)];
+      return [new D.MathRoundBrackets({ children: inner })];
+    }
     return kids(n);
   }
   function kids(el) { const o = []; if (el) el.childNodes.forEach(c => o.push(...mathOf(c))); return o.length ? o : [new D.MathRun(' ')]; }
